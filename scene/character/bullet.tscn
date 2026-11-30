@@ -27,6 +27,7 @@ size = Vector2(3, 1)
 
 [node name="Bullet" type="Node2D" unique_id=1270527279 node_paths=PackedStringArray("wall_collision_area", "shape_cast")]
 script = ExtResource("1_u8f08")
+lifetime = 0.3
 piercing = true
 payload = SubResource("Resource_payload")
 wall_collision_area = NodePath("WallCollisionArea")
