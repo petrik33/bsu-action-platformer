@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://gyg7dpk5nnyr"]
+
+[ext_resource type="Script" uid="uid://ceow20p4ev14q" path="res://script/level/player_spawn_point.gd" id="1_ptwui"]
+[ext_resource type="PackedScene" uid="uid://dw4q416nx8pd5" path="res://scene/character.tscn" id="2_h4dq3"]
+
+[node name="PlayerSpawnPoint" type="Marker2D" unique_id=1633969696]
+script = ExtResource("1_ptwui")
+character_scene = ExtResource("2_h4dq3")

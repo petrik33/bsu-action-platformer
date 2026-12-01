@@ -2,9 +2,10 @@ class_name GameFx extends Node
 
 ## Presentation controller that turns gameplay events into screen effects.
 ##
-## Lives on the Game root. It owns the animation of post-processing effects
-## (fade / pulse) so the effects themselves stay dumb, and it wires gameplay
-## signals to them. Add more hooks here as the game grows.
+## Lives on the GameShell root, next to the levels rather than inside one, so the
+## damage vignette does not restart on a level change. The shell calls `attach()`
+## for every player it spawns; the effect itself stays dumb, this node animates
+## it and wires gameplay signals to it. Add more hooks here as the game grows.
 
 @export var damage_effect: PostProcessEffect
 @export var damage_flash_enabled: bool = true
@@ -19,7 +20,14 @@ func _ready() -> void:
 	if damage_effect == null:
 		damage_effect = get_tree().current_scene.find_child("DamageVignette", true, false) as PostProcessEffect
 
-	_hero = get_tree().get_first_node_in_group(&"player") as Hero
+
+## Point the effects at the player that is currently alive.
+func attach(player: Hero) -> void:
+	if is_instance_valid(_hero) and _hero.hurt_box != null:
+		if _hero.hurt_box.hit_received.is_connected(_on_hero_hit):
+			_hero.hurt_box.hit_received.disconnect(_on_hero_hit)
+
+	_hero = player
 	if _hero != null and _hero.hurt_box != null:
 		_hero.hurt_box.hit_received.connect(_on_hero_hit)
 

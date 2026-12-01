@@ -93,6 +93,7 @@ sprite = NodePath("AnimatedSprite2D")
 metadata/_custom_type_script = "uid://w23557yemp8u"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1887227417]
+visible = false
 position = Vector2(1, -24.75)
 shape = SubResource("RectangleShape2D_yniqp")
 

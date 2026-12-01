@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://niaucx86hnmo"]
+
+[ext_resource type="Script" uid="uid://d4ia3ay8rp616" path="res://script/level/level_exit.gd" id="1_qk8sw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtd43"]
+size = Vector2(32, 48)
+
+[node name="LevelExit" type="Area2D" unique_id=1969248199]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_qk8sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1466389024]
+shape = SubResource("RectangleShape2D_qtd43")

@@ -56,19 +56,26 @@ func _ready() -> void:
 	_noise.frequency = 1.0
 	_noise.seed = randi()
 
-	if target == null:
-		target = get_parent() as Hero
-
-	if target != null and target.gun != null:
-		target.gun.aim_started.connect(_on_aim_started)
-		target.gun.aim_ended.connect(_on_aim_ended)
-		target.gun.shot_fired.connect(_on_shot_fired)
+	follow(target if target != null else get_parent() as Hero)
 
 	# The gameplay view is the default; the debug FlyCamera only borrows it.
 	enabled = true
 	make_current()
 
-func _exit_tree() -> void:
+## Follow `new_target`, disconnecting from whoever was followed before.
+## The rig listens to the target's `Gun` to react to aiming and shooting;
+## characters without a gun simply produce no aim or shake input.
+func follow(new_target: Hero) -> void:
+	_disconnect_target()
+	target = new_target
+	if target == null or target.gun == null:
+		return
+
+	target.gun.aim_started.connect(_on_aim_started)
+	target.gun.aim_ended.connect(_on_aim_ended)
+	target.gun.shot_fired.connect(_on_shot_fired)
+
+func _disconnect_target() -> void:
 	if not is_instance_valid(target) or target.gun == null:
 		return
 	if target.gun.aim_started.is_connected(_on_aim_started):
@@ -77,6 +84,9 @@ func _exit_tree() -> void:
 		target.gun.aim_ended.disconnect(_on_aim_ended)
 	if target.gun.shot_fired.is_connected(_on_shot_fired):
 		target.gun.shot_fired.disconnect(_on_shot_fired)
+
+func _exit_tree() -> void:
+	_disconnect_target()
 
 func _process(delta: float) -> void:
 	_update_aim(delta)

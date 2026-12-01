@@ -67,6 +67,16 @@ func set_max_hp(value: float, refill: bool = false) -> void:
 	health_changed.emit(current_hp, max_hp)
 
 
+## Put the component back into a previously captured state.
+## A negative `maximum` keeps the current max, so a caller that only knows the
+## current hit points does not have to restore the maximum as well.
+func restore(current: float, maximum: float = -1.0) -> void:
+	if maximum > 0.0:
+		max_hp = maximum
+	current_hp = clampf(current, 0.0, max_hp)
+	health_changed.emit(current_hp, max_hp)
+
+
 func is_dead() -> bool:
 	return current_hp <= 0.0
 

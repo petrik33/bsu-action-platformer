@@ -105,11 +105,9 @@ func jump():
 func can_aim() -> bool:
 	return gun != null and not gun.is_holstered
 
-
 func start_dash_trail() -> void:
 	if dash_trail:
 		dash_trail.start()
-
 
 func stop_dash_trail() -> void:
 	if dash_trail:

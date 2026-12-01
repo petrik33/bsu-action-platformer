@@ -2829,7 +2829,7 @@ hitstun = 0.0
 knockback_y = 0.4
 metadata/_custom_type_script = "uid://li44jwhydfh1"
 
-[node name="Character" type="CharacterBody2D" unique_id=649276059 node_paths=PackedStringArray("state_machine", "hit_box", "hurt_box", "steering", "gravity", "resistance", "kinematic", "gun", "dash_trail", "visuals", "sprite", "animation_player", "animation_chain") groups=["player"]]
+[node name="Character" type="CharacterBody2D" unique_id=649276059 node_paths=PackedStringArray("state_machine", "hit_box", "hurt_box", "steering", "gravity", "resistance", "kinematic", "gun", "dash_trail", "visuals", "sprite", "animation_player", "animation_chain", "health") groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_7s5o7")
 state_machine = NodePath("StateMachine")
@@ -2848,6 +2848,7 @@ visuals = NodePath("Visuals")
 sprite = NodePath("Visuals/Base")
 animation_player = NodePath("AnimationPlayer")
 animation_chain = NodePath("Components/AnimationChainPlayer")
+health = NodePath("Components/Health")
 metadata/_custom_type_script = "uid://dwik25yehg46n"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726962726]
