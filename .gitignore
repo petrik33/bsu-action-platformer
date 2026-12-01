@@ -2,3 +2,6 @@
 .godot/
 /android/
 record/
+
+# Local agent configuration
+.hermes.md
