@@ -2805,6 +2805,10 @@ _data = {
 script = ExtResource("14_g6y8q")
 metadata/_custom_type_script = "uid://cewda2wmnhl21"
 
+[sub_resource type="Resource" id="Resource_x50mr"]
+script = ExtResource("46_r534o")
+animations = Array[StringName]([&"prepare_reload", &"gun_holster"])
+
 [sub_resource type="Resource" id="Resource_g6y8q"]
 script = ExtResource("27_3lse3")
 hitstun = 0.0
@@ -2825,10 +2829,6 @@ hitstun = 0.0
 knockback_y = 0.4
 metadata/_custom_type_script = "uid://li44jwhydfh1"
 
-[sub_resource type="Resource" id="Resource_x50mr"]
-script = ExtResource("46_r534o")
-animations = Array[StringName]([&"prepare_reload", &"gun_holster"])
-
 [node name="Character" type="CharacterBody2D" unique_id=649276059 node_paths=PackedStringArray("state_machine", "hit_box", "hurt_box", "steering", "gravity", "resistance", "kinematic", "gun", "dash_trail", "visuals", "sprite", "animation_player", "animation_chain") groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_7s5o7")
@@ -2840,7 +2840,7 @@ gravity = NodePath("Physics/Gravity")
 resistance = NodePath("Physics/Resistance")
 move_behavior = SubResource("Resource_ypgq8")
 kinematic = NodePath("Physics/KinematicGrounded")
-gun = NodePath("Gun")
+gun = NodePath("Components/Gun")
 dash_trail = NodePath("Visuals/OnionSkinTrail")
 base_speed = 350.0
 jump_speed = 325.0
@@ -2979,7 +2979,7 @@ lock_speed_multiplier = 0.15
 
 [node name="Attack" parent="StateMachine/Action/UseSword" unique_id=912385043 node_paths=PackedStringArray("attacks") instance=ExtResource("16_3lse3")]
 holster_state = &"HolsterSword"
-attacks = [NodePath("../../../../Attacks/Attack"), NodePath("../../../../Attacks/Attack2"), NodePath("../../../../Attacks/Attack3")]
+attacks = [NodePath("../../../../Components/Attacks/Attack"), NodePath("../../../../Components/Attacks/Attack2"), NodePath("../../../../Components/Attacks/Attack3")]
 animation_time = Array[float]([0.3, 0.3, 0.3])
 
 [node name="HolsterSword" parent="StateMachine/Action/UseSword" unique_id=1536167405 instance=ExtResource("38_0gccd")]
@@ -3009,26 +3009,6 @@ script = ExtResource("26_3lse3")
 kinematic = NodePath("../KinematicGrounded")
 metadata/_custom_type_script = "uid://cfqkwikgws0dr"
 
-[node name="Attacks" type="Node" parent="." unique_id=1563046933]
-
-[node name="Attack" type="Node" parent="Attacks" unique_id=338032006 node_paths=PackedStringArray("hit_box")]
-script = ExtResource("26_ckk4y")
-hit_box = NodePath("../../Visuals/HitBox")
-payload = SubResource("Resource_g6y8q")
-metadata/_custom_type_script = "uid://cs70gybpkbh24"
-
-[node name="Attack2" type="Node" parent="Attacks" unique_id=1667936605 node_paths=PackedStringArray("hit_box")]
-script = ExtResource("26_ckk4y")
-hit_box = NodePath("../../Visuals/HitBox")
-payload = SubResource("Resource_7u363")
-metadata/_custom_type_script = "uid://cs70gybpkbh24"
-
-[node name="Attack3" type="Node" parent="Attacks" unique_id=520287786 node_paths=PackedStringArray("hit_box")]
-script = ExtResource("26_ckk4y")
-hit_box = NodePath("../../Visuals/HitBox")
-payload = SubResource("Resource_0hf0l")
-metadata/_custom_type_script = "uid://cs70gybpkbh24"
-
 [node name="Components" type="Node" parent="." unique_id=2092026776]
 
 [node name="AnimationChainPlayer" parent="Components" unique_id=485980049 instance=ExtResource("45_x50mr")]
@@ -3036,13 +3016,33 @@ chains = Dictionary[StringName, ExtResource("46_r534o")]({
 &"hide_gun": SubResource("Resource_x50mr")
 })
 
-[node name="Gun" type="Node" parent="." unique_id=1647277821 node_paths=PackedStringArray("shooter", "bullet_origin", "bullet_next_origin")]
+[node name="Gun" type="Node" parent="Components" unique_id=1647277821 node_paths=PackedStringArray("shooter", "bullet_origin", "bullet_next_origin")]
 script = ExtResource("46_x50mr")
-shooter = NodePath("..")
+shooter = NodePath("../..")
 bullet_scene = ExtResource("29_ii2y5")
 bullet_speed = 700.0
-bullet_origin = NodePath("../Visuals/BulletOrigin")
-bullet_next_origin = NodePath("../Visuals/BulletNextFrame")
+bullet_origin = NodePath("../../Visuals/BulletOrigin")
+bullet_next_origin = NodePath("../../Visuals/BulletNextFrame")
 
-[node name="Health" parent="." unique_id=1746119955 instance=ExtResource("52_3k4se")]
+[node name="Health" parent="Components" unique_id=1746119955 instance=ExtResource("52_3k4se")]
 max_hp = 200.0
+
+[node name="Attacks" type="Node" parent="Components" unique_id=1563046933]
+
+[node name="Attack" type="Node" parent="Components/Attacks" unique_id=338032006 node_paths=PackedStringArray("hit_box")]
+script = ExtResource("26_ckk4y")
+hit_box = NodePath("../../../Visuals/HitBox")
+payload = SubResource("Resource_g6y8q")
+metadata/_custom_type_script = "uid://cs70gybpkbh24"
+
+[node name="Attack2" type="Node" parent="Components/Attacks" unique_id=1667936605 node_paths=PackedStringArray("hit_box")]
+script = ExtResource("26_ckk4y")
+hit_box = NodePath("../../../Visuals/HitBox")
+payload = SubResource("Resource_7u363")
+metadata/_custom_type_script = "uid://cs70gybpkbh24"
+
+[node name="Attack3" type="Node" parent="Components/Attacks" unique_id=520287786 node_paths=PackedStringArray("hit_box")]
+script = ExtResource("26_ckk4y")
+hit_box = NodePath("../../../Visuals/HitBox")
+payload = SubResource("Resource_0hf0l")
+metadata/_custom_type_script = "uid://cs70gybpkbh24"
