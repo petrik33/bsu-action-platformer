@@ -1,21 +1,8 @@
 class_name CameraRig extends Camera2D
 
-## Presentation-layer camera controller.
-##
-## Gameplay states never touch the camera directly. They emit intent signals on
-## the Hero's `Gun` component (`aim_started`, `aim_ended`, `shot_fired`) and this
-## rig turns that intent into camera motion. All effects are layered on top of
-## the follow transform:
-## - aim: smooth zoom + look-ahead offset
-## - shot: trauma-based shake + short zoom punch
-##
-## Shake uses the "trauma" model: trauma decays linearly and the actual shake is
-## trauma^2, so small hits stay subtle and big hits feel strong. Noise is sampled
-## from FastNoiseLite instead of random per-frame values to avoid jitter and to
-## stay frame-rate independent.
-
 @export_group("Target")
 @export var target: Hero
+@export var target_offset: Vector2 = Vector2(0.0, -18.0)
 
 @export_group("Aim")
 @export var aim_zoom: Vector2 = Vector2(2.2, 2.2)
@@ -30,6 +17,7 @@ class_name CameraRig extends Camera2D
 @export var shake_noise_speed: float = 40.0
 @export var shot_zoom_punch: float = 0.05
 @export var zoom_punch_decay: float = 8.0
+@export var shake_noise: FastNoiseLite
 
 var _base_position: Vector2
 var _base_offset: Vector2
@@ -41,7 +29,6 @@ var _aim_direction: float = 1.0
 var _aim_offset: Vector2
 var _trauma: float = 0.0
 var _zoom_punch: float = 0.0
-var _noise: FastNoiseLite
 var _noise_time: float = 0.0
 
 
@@ -51,31 +38,40 @@ func _ready() -> void:
 	_base_zoom = zoom
 	_aim_offset = _base_offset
 
-	_noise = FastNoiseLite.new()
-	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
-	_noise.frequency = 1.0
-	_noise.seed = randi()
+	shake_noise.seed = randi()
 
 	follow(target if target != null else get_parent() as Hero)
 
-	# The gameplay view is the default; the debug FlyCamera only borrows it.
 	enabled = true
 	make_current()
 
-## Follow `new_target`, disconnecting from whoever was followed before.
-## The rig listens to the target's `Gun` to react to aiming and shooting;
-## characters without a gun simply produce no aim or shake input.
-func follow(new_target: Hero) -> void:
-	_disconnect_target()
-	target = new_target
-	if target == null or target.gun == null:
-		return
+func _exit_tree() -> void:
+	unfollow()
 
+func _process(delta: float) -> void:
+	_update_aim(delta)
+	_update_shake(delta)
+
+
+func follow(new_target: Hero) -> void:
+	unfollow()
+	
+	target = new_target
+	
+	if target == null:
+		return
+	
+	reparent(new_target, false)
+	_update_offset()
+	
+	if target.gun == null:
+		return
+	
 	target.gun.aim_started.connect(_on_aim_started)
 	target.gun.aim_ended.connect(_on_aim_ended)
 	target.gun.shot_fired.connect(_on_shot_fired)
 
-func _disconnect_target() -> void:
+func unfollow() -> void:
 	if not is_instance_valid(target) or target.gun == null:
 		return
 	if target.gun.aim_started.is_connected(_on_aim_started):
@@ -85,16 +81,9 @@ func _disconnect_target() -> void:
 	if target.gun.shot_fired.is_connected(_on_shot_fired):
 		target.gun.shot_fired.disconnect(_on_shot_fired)
 
-func _exit_tree() -> void:
-	_disconnect_target()
-
-func _process(delta: float) -> void:
-	_update_aim(delta)
-	_update_shake(delta)
-
-## Public API for gameplay code that does not go through Hero signals.
 func add_trauma(amount: float) -> void:
 	_trauma = clampf(_trauma + amount, 0.0, 1.0)
+
 
 func _on_aim_started() -> void:
 	_aiming = true
@@ -126,9 +115,12 @@ func _update_shake(delta: float) -> void:
 	_noise_time += delta * shake_noise_speed
 
 	var shake_offset := Vector2(
-		_noise.get_noise_2d(_noise_time, 0.0),
-		_noise.get_noise_2d(0.0, _noise_time)
+		shake_noise.get_noise_2d(_noise_time, 0.0),
+		shake_noise.get_noise_2d(0.0, _noise_time)
 	) * shake_max_offset * shake
 
 	offset = _aim_offset + shake_offset
-	rotation = _noise.get_noise_2d(_noise_time, 100.0) * shake_max_rotation * shake
+	rotation = shake_noise.get_noise_2d(_noise_time, 100.0) * shake_max_rotation * shake
+
+func _update_offset() -> void:
+	position = target_offset
