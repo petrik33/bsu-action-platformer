@@ -14,7 +14,6 @@ static func capture(player: Hero) -> PlayerState:
 
 	if player.gun != null:
 		state.gun = GunState.new()
-		state.gun.holstered = player.gun.is_holstered
 		state.gun.bullets = player.gun.bullets_in_clip
 
 	return state

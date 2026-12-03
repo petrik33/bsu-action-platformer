@@ -13,10 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://niaucx86hnmo" path="res://scene/level/level_exit.tscn" id="12_iu8sf"]
 [ext_resource type="TileSet" uid="uid://0i4n4wh6626b" path="res://resource/tileset.tres" id="12_plni3"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_2aynj"]
-noise_type = 0
-frequency = 1.0
-
 [node name="Level01" type="Node2D" unique_id=220446193 node_paths=PackedStringArray("spawn_point", "exit", "camera")]
 script = ExtResource("1_2aynj")
 display_name = "Level 01"
@@ -95,7 +91,6 @@ tile_set = ExtResource("12_plni3")
 [node name="CameraRig" parent="." unique_id=738010731 instance=ExtResource("11_auh5h")]
 limit_top = -500
 limit_right = 2400
-shake_noise = SubResource("FastNoiseLite_2aynj")
 
 [node name="PlayerSpawnPoint" parent="." unique_id=1633969696 node_paths=PackedStringArray("bodies") instance=ExtResource("11_r0t3e")]
 position = Vector2(84, -60)

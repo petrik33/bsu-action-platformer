@@ -41,12 +41,14 @@ func _load_level(level_path: String) -> void:
 		push_error("GameShell: %s root is not a Level." % level_path)
 		return
 
-	level.auto_spawn = false
 	level.exit_requested.connect(change_level)
-	level.player_spawned.connect(_on_player_spawned)
 
 	level_container.add_child(level)
-	level.enter(state)
+	
+	player = level.enter(state)
+	
+	if fx != null:
+		fx.attach(player)
 
 func _unload_level() -> void:
 	player = null
@@ -57,8 +59,3 @@ func _unload_level() -> void:
 	level_container.remove_child(level)
 	level.queue_free()
 	level = null
-
-func _on_player_spawned(new_player: Hero) -> void:
-	player = new_player
-	if fx != null:
-		fx.attach(new_player)

@@ -1,8 +1,6 @@
 class_name PlayerSpawnPoint extends Marker2D
 
-signal player_spawned(player: Hero)
-
-@export var auto_spawn: bool = true
+@export var auto_spawn: bool = false
 @export var character_scene: PackedScene
 @export var initial_state: PlayerState
 @export var bodies: Node2D
@@ -33,5 +31,4 @@ func spawn(state: PlayerState = null) -> Hero:
 	if state != null:
 		state.apply_to(player)
 
-	player_spawned.emit(player)
 	return player

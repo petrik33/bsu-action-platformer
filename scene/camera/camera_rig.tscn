@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c7gtxjy8a54bn" path="res://script/camera/camera_rig.gd" id="1_c1adi"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c1adi"]
+noise_type = 0
+frequency = 1.0
+
 [node name="CameraRig" type="Camera2D" unique_id=738010731]
 zoom = Vector2(2, 2)
 limit_left = 0
@@ -11,3 +15,4 @@ drag_top_margin = 0.1
 drag_right_margin = 0.1
 drag_bottom_margin = 0.1
 script = ExtResource("1_c1adi")
+shake_noise = SubResource("FastNoiseLite_c1adi")
