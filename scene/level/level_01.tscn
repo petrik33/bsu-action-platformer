@@ -93,7 +93,7 @@ limit_top = -500
 limit_right = 2400
 
 [node name="PlayerSpawnPoint" parent="." unique_id=1633969696 node_paths=PackedStringArray("bodies") instance=ExtResource("11_r0t3e")]
-position = Vector2(84, -60)
+position = Vector2(84, -48)
 bodies = NodePath("../Bodies")
 
 [node name="LevelExit" parent="." unique_id=1969248199 instance=ExtResource("12_iu8sf")]

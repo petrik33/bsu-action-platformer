@@ -147,6 +147,7 @@ The project uses the GL Compatibility renderer, which does not support
 | `edge_outline.gdshader` | [edge_outline.md](edge_outline.md) |
 | `underwater.gdshader` | [underwater.md](underwater.md) |
 | `damage_vignette.gdshader` | [damage_vignette.md](damage_vignette.md) |
+| `screen_fade.gdshader` | [screen_fade.md](screen_fade.md) |
 
 ## Adding an effect
 
@@ -194,5 +195,6 @@ func exit_water() -> void:
 
 | Method | Purpose |
 | --- | --- |
-| `fade(effect, value, duration)` | Animate an effect's strength |
+| `fade(effect, value, duration)` | Animate an effect's strength; returns the `Tween` |
+| `fade_screen(value, duration)` | Fade the screen effect and await it (`1` = covered) |
 | `pulse(effect, peak, duration)` | One-shot ramp up and back to 0 |

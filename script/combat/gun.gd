@@ -63,7 +63,7 @@ func fire() -> bool:
 	return true
 
 func can_reload() -> bool:
-	return bullets_in_clip < clip_size
+	return bullets_in_clip < clip_size and not is_reloading
 
 func reload() -> void:
 	if is_reloading:

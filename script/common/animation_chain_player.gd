@@ -16,7 +16,6 @@ func _ready() -> void:
 func has_chain(anim_name: StringName) -> bool:
 	return chains.has(anim_name)
 
-## Plays `anim_name` as a chain on `actor`, splitting `time` across its steps.
 func play(actor: Actor, anim_name: StringName, time: float):
 	if not chains.has(anim_name):
 		return
