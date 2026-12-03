@@ -25,25 +25,21 @@ func _ready() -> void:
 	_rect.material = material
 
 
-func _apply_material() -> void:
-	if _rect:
-		_rect.material = material
-
-
-## Set any uniform on the active material.
 func set_param(param_name: StringName, value: Variant) -> void:
 	if material:
 		material.set_shader_parameter(param_name, value)
 
-
-## 0 = original image, 1 = full effect.
 func set_strength(value: float) -> void:
 	if material:
 		material.set_shader_parameter(&"strength", clampf(value, 0.0, 1.0))
-
 
 func get_strength() -> float:
 	if material:
 		var value: Variant = material.get_shader_parameter(&"strength")
 		return float(value) if value != null else 0.0
 	return 0.0
+
+
+func _apply_material() -> void:
+	if _rect:
+		_rect.material = material

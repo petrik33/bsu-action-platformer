@@ -17,10 +17,11 @@
 noise_type = 0
 frequency = 1.0
 
-[node name="Level01" type="Node2D" unique_id=220446193 node_paths=PackedStringArray("spawn_point", "camera")]
+[node name="Level01" type="Node2D" unique_id=220446193 node_paths=PackedStringArray("spawn_point", "exit", "camera")]
 script = ExtResource("1_2aynj")
 display_name = "Level 01"
 spawn_point = NodePath("PlayerSpawnPoint")
+exit = NodePath("LevelExit")
 camera = NodePath("CameraRig")
 
 [node name="Parallax" type="Node2D" parent="." unique_id=310016476]
@@ -101,5 +102,5 @@ position = Vector2(84, -60)
 bodies = NodePath("../Bodies")
 
 [node name="LevelExit" parent="." unique_id=1969248199 instance=ExtResource("12_iu8sf")]
-position = Vector2(2361, -73)
+position = Vector2(2400, -73)
 target = "res://scene/level/level_02.tscn"
