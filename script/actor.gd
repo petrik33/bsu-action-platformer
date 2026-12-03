@@ -73,7 +73,6 @@ func play_animation(anim_name: StringName, time: float = -1.0, restart: bool = f
 		return
 	
 	current_animation = anim_name
-	sprite.stop()
 	
 	if animation_chain and animation_chain.has_chain(anim_name):
 		animation_chain.play(self, anim_name, time)
@@ -112,7 +111,6 @@ func reset_animation_player():
 		return
 
 	animation_player.play(&"RESET")
-	animation_player.advance(0)
 	animation_player.stop()
 
 func get_frame_time(anim_name: StringName, frame: int, time: float = -1.0) -> float:

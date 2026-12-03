@@ -17,7 +17,7 @@ func enter():
 	_state_timer(time, _on_finished)
 
 func update(_delta: float) -> StringName:
-	if Input.is_action_just_pressed("click"):
+	if Input.is_action_just_pressed("click") and gun.can_shoot():
 		_transition_after(next_shot_min_time, &"Shoot")
 	return &""
 

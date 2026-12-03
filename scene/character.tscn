@@ -2622,7 +2622,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0, 11]
+"values": [0, 8]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -2646,7 +2646,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0, 11]
+"values": [0, 8]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -2882,7 +2882,7 @@ frame = 1
 visible = false
 position = Vector2(29, -16)
 sprite_frames = SubResource("SpriteFrames_0xb6u")
-animation = &"holster"
+animation = &"prepare_reload"
 
 [node name="HitBox" type="Area2D" parent="Visuals" unique_id=1342386439]
 visible = false
@@ -2958,6 +2958,12 @@ sprint_threshold = 450.0
 
 [node name="Aim" parent="StateMachine/Action/UseGun" unique_id=1538403824 instance=ExtResource("29_f7gb6")]
 
+[node name="Reload" parent="StateMachine/Action/UseGun/Aim" unique_id=409453053 instance=ExtResource("33_x50mr")]
+
+[node name="StartReload" parent="StateMachine/Action/UseGun/Aim/Reload" unique_id=612329336 instance=ExtResource("34_r534o")]
+
+[node name="ProgressReload" parent="StateMachine/Action/UseGun/Aim/Reload" unique_id=1679757008 instance=ExtResource("35_7nkyt")]
+
 [node name="Shoot" parent="StateMachine/Action/UseGun/Aim" unique_id=1814684570 instance=ExtResource("28_52oc2")]
 next_shot_min_time = 0.25
 
@@ -2965,12 +2971,6 @@ next_shot_min_time = 0.25
 time = 0.2
 
 [node name="AimIdle" parent="StateMachine/Action/UseGun/Aim" unique_id=761822642 instance=ExtResource("30_luavg")]
-
-[node name="Reload" parent="StateMachine/Action/UseGun" unique_id=409453053 instance=ExtResource("33_x50mr")]
-
-[node name="StartReload" parent="StateMachine/Action/UseGun/Reload" unique_id=612329336 instance=ExtResource("34_r534o")]
-
-[node name="ProgressReload" parent="StateMachine/Action/UseGun/Reload" unique_id=1679757008 instance=ExtResource("35_7nkyt")]
 
 [node name="HolsterGun" parent="StateMachine/Action/UseGun" unique_id=509831847 instance=ExtResource("31_pujba")]
 time = 0.4
