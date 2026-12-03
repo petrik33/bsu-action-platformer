@@ -40,12 +40,13 @@ func _state_timer(time: float, callable: Callable):
 func _schedule_transition(time: float, to: StringName):
 	_state_timer(time, func(): _transition(to))
 
-func _call_after(time: float, callable: Callable):
+func _call_after(time: float, callable: Callable) -> bool:
 	var elapsed := time_in_state()
 	if elapsed >= time:
 		callable.call()
-		return
+		return true
 	_state_timer(time - elapsed, callable)
+	return false
 
 func _transition_after(time: float, to: StringName):
 	_call_after(time, func(): _transition(to))
