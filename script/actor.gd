@@ -84,6 +84,7 @@ func play_single(anim_name: StringName, time: float):
 	if animation_player and animation_player.has_animation(anim_name):
 		if animation_player.current_animation == anim_name:
 			animation_player.stop()
+			animation_player.advance(0)
 		var animation_speed := Utils.get_anim_player_target_speed(
 			animation_player, anim_name, time
 		)
