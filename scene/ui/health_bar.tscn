@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cvhf8pbckln7n"]
+
+[ext_resource type="Script" uid="uid://df6t1r47uoqhy" path="res://script/ui/health_bar.gd" id="1_7ksgq"]
+
+[node name="HealthBar" type="Control" unique_id=728861531]
+custom_minimum_size = Vector2(110, 10)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_7ksgq")

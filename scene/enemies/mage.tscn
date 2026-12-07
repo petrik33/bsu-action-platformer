@@ -28,6 +28,8 @@
 [ext_resource type="Script" uid="uid://5ekknacs16ny" path="res://script/physics/resistance.gd" id="24_hka7v"]
 [ext_resource type="Script" uid="uid://cfqkwikgws0dr" path="res://script/physics/steering.gd" id="24_koy3s"]
 [ext_resource type="PackedScene" uid="uid://belhn1p30xo4s" path="res://scene/components/health.tscn" id="27_wgla1"]
+[ext_resource type="PackedScene" uid="uid://dckh845k8siot" path="res://scene/ui/damage_number_spawner.tscn" id="29_dxho3"]
+[ext_resource type="PackedScene" uid="uid://vcotl0g2uurc" path="res://scene/enemies/common/health_marker.tscn" id="30_amfhk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vxxwj"]
 size = Vector2(12, 31)
@@ -285,7 +287,7 @@ metadata/_custom_type_script = "uid://li44jwhydfh1"
 script = ExtResource("18_30p3m")
 metadata/_custom_type_script = "uid://cewda2wmnhl21"
 
-[sub_resource type="Resource" id="Resource_amfhk"]
+[sub_resource type="Resource" id="Resource_si4vy"]
 resource_local_to_scene = true
 script = ExtResource("18_koy3s")
 max_speed = 75.0
@@ -299,7 +301,7 @@ metadata/_custom_type_script = "uid://cewda2wmnhl21"
 script = ExtResource("18_30p3m")
 metadata/_custom_type_script = "uid://cewda2wmnhl21"
 
-[sub_resource type="Resource" id="Resource_si4vy"]
+[sub_resource type="Resource" id="Resource_v2d5y"]
 resource_local_to_scene = true
 script = ExtResource("18_koy3s")
 metadata/_custom_type_script = "uid://bbtve5kjayupf"
@@ -308,7 +310,7 @@ metadata/_custom_type_script = "uid://bbtve5kjayupf"
 script = ExtResource("18_30p3m")
 metadata/_custom_type_script = "uid://cewda2wmnhl21"
 
-[sub_resource type="Resource" id="Resource_v2d5y"]
+[sub_resource type="Resource" id="Resource_i4g8q"]
 resource_local_to_scene = true
 script = ExtResource("22_mn5wp")
 metadata/_custom_type_script = "uid://dshykxflhegna"
@@ -394,7 +396,7 @@ metadata/_custom_type_script = "uid://doq0lhrxpcf22"
 stop_behavior = SubResource("Resource_wgla1")
 
 [node name="Patrol" parent="StateMachine/Passive" unique_id=1114917989 instance=ExtResource("9_srgcj")]
-arrive_behavior = SubResource("Resource_amfhk")
+arrive_behavior = SubResource("Resource_si4vy")
 avoidance_weight = 0.0
 
 [node name="Attack" parent="StateMachine" unique_id=1140714920 node_paths=PackedStringArray("collision_shape") instance=ExtResource("11_i4onk")]
@@ -405,14 +407,14 @@ stop_behavior = SubResource("Resource_w0o5q")
 
 [node name="Investigate" parent="StateMachine" unique_id=2119018935 instance=ExtResource("13_rtlgi")]
 stop_behavior = SubResource("Resource_mn5wp")
-arrive_behavior = SubResource("Resource_si4vy")
+arrive_behavior = SubResource("Resource_v2d5y")
 
 [node name="Alert" parent="StateMachine" unique_id=1829192895 instance=ExtResource("17_0c3hi")]
 stop_behavior = SubResource("Resource_dxho3")
 
 [node name="Chase" parent="StateMachine" unique_id=1942010174 instance=ExtResource("10_8l2p6")]
 run_animation_name = &"walk"
-pursue_behavior = SubResource("Resource_v2d5y")
+pursue_behavior = SubResource("Resource_i4g8q")
 avoidance_weight = 0.0
 
 [node name="Death" parent="StateMachine" unique_id=657521699 instance=ExtResource("22_wgla1")]
@@ -438,3 +440,10 @@ metadata/_custom_type_script = "uid://5ekknacs16ny"
 script = ExtResource("24_koy3s")
 kinematic = NodePath("../KinematicGrounded")
 metadata/_custom_type_script = "uid://cfqkwikgws0dr"
+
+[node name="DamageNumbers" parent="." unique_id=1305984339 node_paths=PackedStringArray("health") instance=ExtResource("29_dxho3")]
+health = NodePath("../Components/Health")
+
+[node name="HealthMarker" parent="." unique_id=2041340773 node_paths=PackedStringArray("health") instance=ExtResource("30_amfhk")]
+position = Vector2(0, -4)
+health = NodePath("../Components/Health")

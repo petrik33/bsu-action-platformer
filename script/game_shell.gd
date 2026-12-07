@@ -6,6 +6,8 @@ class_name GameShell extends Node
 @export var fx: GameFx
 @export var fade_duration: float = 0.25
 
+@onready var hud: Hud = $Hud
+
 var state: PlayerState
 var level: Level
 var player: Hero
@@ -67,12 +69,17 @@ func _load_level(level_path: String) -> void:
 	level_container.add_child(level)
 	
 	player = level.enter(state)
+
+	if hud != null:
+		hud.attach(player)
 	
 	if fx != null:
 		fx.attach(player)
 
 func _unload_level() -> void:
 	player = null
+	if hud != null:
+		hud.attach(null)
 	if level == null or not is_instance_valid(level):
 		level = null
 		return

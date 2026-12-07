@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cm1jpyvdkqwhc"]
+
+[ext_resource type="Script" uid="uid://bx47w5llvfu2p" path="res://script/ui/hud.gd" id="1_w1l6y"]
+[ext_resource type="Script" uid="uid://cwuy6pkbsdj0l" path="res://script/ui/bullet_pips.gd" id="2_73u6w"]
+[ext_resource type="PackedScene" uid="uid://cvhf8pbckln7n" path="res://scene/ui/health_bar.tscn" id="3_qxikp"]
+
+[node name="Hud" type="CanvasLayer" unique_id=2141957466 node_paths=PackedStringArray("health_bar", "pips", "ammo_row")]
+layer = 200
+script = ExtResource("1_w1l6y")
+health_bar = NodePath("Overlay/Layout/HealthBar")
+pips = NodePath("Overlay/Layout/Ammo")
+ammo_row = NodePath("Overlay/Layout/Ammo")
+
+[node name="Overlay" type="Control" parent="." unique_id=2024556392]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="Overlay" unique_id=82370393]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 118.0
+offset_bottom = 26.0
+theme_override_constants/separation = 3
+
+[node name="Ammo" type="Control" parent="Overlay/Layout" unique_id=772077880]
+custom_minimum_size = Vector2(44, 5)
+layout_mode = 2
+script = ExtResource("2_73u6w")
+
+[node name="HealthBar" parent="Overlay/Layout" unique_id=728861531 instance=ExtResource("3_qxikp")]
+layout_mode = 2
