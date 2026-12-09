@@ -1,6 +1,4 @@
 class_name EnemyHealthMarker extends Node2D
-## Floating health bar above an enemy. The bar only shows once the enemy is
-## hurt, and disappears when it dies, so a full-health room stays clean.
 
 @export var health: HealthComponent
 @export var bar: HealthBar

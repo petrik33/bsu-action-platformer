@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://vcotl0g2uurc"]
 
 [ext_resource type="Script" uid="uid://dw4xbdnubvjo4" path="res://script/enemy/health_marker.gd" id="1_fuj3f"]
-[ext_resource type="PackedScene" uid="uid://cvhf8pbckln7n" path="res://scene/ui/health_bar.tscn" id="2_nv3r6"]
+[ext_resource type="PackedScene" uid="uid://43ublxnidqwr" path="res://scene/ui/health_bar.tscn" id="3_nv3r6"]
 
 [node name="HealthMarker" type="Node2D" unique_id=2041340773 node_paths=PackedStringArray("bar")]
 script = ExtResource("1_fuj3f")
 bar = NodePath("Bar")
 
-[node name="Bar" parent="." unique_id=728861531 instance=ExtResource("2_nv3r6")]
+[node name="Bar" parent="." unique_id=1473853642 instance=ExtResource("3_nv3r6")]
 custom_minimum_size = Vector2(26, 4)
 offset_left = -13.0
-offset_top = -46.0
+offset_top = -38.0
 offset_right = 13.0
-offset_bottom = -42.0
+offset_bottom = -34.0

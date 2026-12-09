@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bmabvyjp42u7d"]
+
+[ext_resource type="Script" uid="uid://b4povjotijb1l" path="res://script/ui/segment_bar.gd" id="1_clipb"]
+
+[node name="GunClipBar" type="Control" unique_id=766603249]
+custom_minimum_size = Vector2(44, 6)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_clipb")
+filled_color = Color(0.96, 0.83, 0.45, 1)

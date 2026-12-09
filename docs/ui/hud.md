@@ -8,10 +8,11 @@ instead, next to the enemies they describe.
 ```
 Game
 ├── Hud                  (scene/ui/hud.tscn, layer 200)
-│   └── Overlay
-│       └── Layout       (VBoxContainer, pinned top-left)
-│           ├── Ammo     (BulletPips)
-│           └── HealthBar
+│   └── MarginContainer  (8 px margin, full rect)
+│       └── Overlay      (Control, mouse_filter = Ignore)
+│           └── Layout   (VBoxContainer, pinned bottom-left)
+│               ├── Ammo     (scene/ui/gun_clip_bar.tscn → SegmentBar)
+│               └── HealthBar
 └── LevelContainer
     └── Level01/Bodies/Enemies/Mage
         ├── HealthMarker (scene/enemies/common/health_marker.tscn)
@@ -65,11 +66,48 @@ Call `set_health(current, maximum)` when the value changes; it stores the number
 and calls `queue_redraw()`. Drawing only happens when Godot redraws, so a bar
 that never changes costs nothing.
 
-`BulletPips` (`script/ui/bullet_pips.gd`) draws one rectangle per clip slot. Spent
-bullets keep their slot but switch to `empty_color`, so the row reads both "how
-many are left" and "how big the clip is". `set_clip()` returns early when the
-numbers did not change, which keeps the polling `_process` from queueing a redraw
-every frame.
+### One control, two files
+
+The clip readout is not a bespoke script: it is `SegmentBar`
+(`script/ui/segment_bar.gd`), a generic `Control` that draws `capacity` slots and
+fills the first `filled` of them. Spent bullets keep their slot but switch to
+`empty_color`, so the row reads both "how many are left" and "how big the clip
+is". `set_segments()` returns early when the numbers did not change, which keeps
+the polling `_process` from queueing a redraw every frame.
+
+`scene/ui/gun_clip_bar.tscn` is that control pre-configured for the gun — 44×6 px,
+gold fill, `gap = 2` — and it is what the HUD instances. The split is the same
+rule as everywhere else in this project: the script holds the behaviour, the
+scene holds the numbers for one use. Reusing the bar elsewhere (a stamina row, a
+boss phase counter) means instancing the scene or attaching the script to a new
+`Control`, not copying the draw code.
+
+The width maths lives in `_draw()`:
+
+```gdscript
+var width := maxf((size.x - gap * (capacity - 1)) / capacity, 1.0)
+```
+
+`gap * (capacity - 1)`, not `* capacity`: N slots have N-1 gaps *between* them,
+and each slot's x is `index * (width + gap)`.
+
+### Editor preview with `@tool`
+
+`SegmentBar` is a `@tool` script, so the editor runs it too and the row appears
+in the 2D viewport without launching the game. `capacity` and `filled` are
+exported and their setters call `queue_redraw()`, so typing a value in the
+Inspector repaints the bar immediately — handy when tuning `gap` or the row
+width against the real level art.
+
+The Inspector values are a *preview only*: `set_segments()` overwrites both every
+frame once a hero is attached. That is also why the setters clamp only to `>= 0`
+and the real clamp (`mini(filled, capacity)`) lives in `_draw()` — Godot applies
+exported properties in file order, so a setter that clamped against the *other*
+property would silently zero the preview depending on which one loaded first.
+
+`_ready()` connects `resized` to `queue_redraw()`. Because `set_segments()`
+returns early on unchanged numbers, a control that only redraws on data changes
+would keep stale slot widths whenever its rect changes size.
 
 ## Enemy health markers
 
@@ -122,8 +160,10 @@ the screen-space shaders from distorting the bars.
 
 | Node | Property | Effect |
 | --- | --- | --- |
-| `Hud/Overlay/Layout/Ammo` | `custom_minimum_size` | clip row width and height |
-| `Hud/Overlay/Layout/HealthBar` | `custom_minimum_size`, `fill_color` | player bar size and colour |
+| `Hud/MarginContainer` | `theme_override_constants/margin_*` | distance of the whole HUD from the screen edge |
+| `GunClipBar` (`scene/ui/gun_clip_bar.tscn`) | `custom_minimum_size`, `gap`, `capacity`, `filled_color` | clip row width and height, slot spacing, preview slots, colour |
+| `Hud/MarginContainer/Overlay/Layout/HealthBar` | `custom_minimum_size` | player bar size |
+| `HealthBar/ProgressBar` | `theme_override_styles/background`, `fill` | player bar background and colour |
 | `HealthMarker/Bar` | `custom_minimum_size`, `position` | enemy bar size and height above the sprite |
 | `DamageNumber/Label` | `label_settings` | damage text font, size and outline |
 | `DamageNumber` | `rise_distance`, `duration` | popup travel and lifetime |

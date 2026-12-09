@@ -3026,7 +3026,6 @@ bullet_origin = NodePath("../../Visuals/BulletOrigin")
 bullet_next_origin = NodePath("../../Visuals/BulletNextFrame")
 
 [node name="Health" parent="Components" unique_id=1746119955 instance=ExtResource("52_3k4se")]
-max_hp = 200.0
 
 [node name="Attacks" type="Node" parent="Components" unique_id=1563046933]
 

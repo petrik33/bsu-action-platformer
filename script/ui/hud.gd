@@ -1,10 +1,7 @@
 class_name Hud extends CanvasLayer
-## Player HUD: gun clip pips above the health bar, anchored top-left.
-## The HUD reads the attached hero directly; gameplay never calls into it.
-## `attach()` is called by GameShell after every level load.
 
 @export var health_bar: HealthBar
-@export var pips: BulletPips
+@export var pips: SegmentBar
 @export var ammo_row: Control
 
 var _hero: Hero
@@ -36,7 +33,7 @@ func _detach() -> void:
 func _update_clip() -> void:
 	if _hero == null or _hero.gun == null or pips == null:
 		return
-	pips.set_clip(_hero.gun.bullets_in_clip, _hero.gun.clip_size)
+	pips.set_segments(_hero.gun.bullets_in_clip, _hero.gun.clip_size)
 
 func _on_health_changed(current: float, maximum: float) -> void:
 	if health_bar != null:
