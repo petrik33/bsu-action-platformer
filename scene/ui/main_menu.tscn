@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://cordj8sw6oaoq"]
+
+[ext_resource type="Theme" uid="uid://d4ea17t3drxqy" path="res://resource/ui/ui_theme.tres" id="1_du31s"]
+[ext_resource type="Script" uid="uid://b1xhldsb2evbf" path="res://script/ui/menu.gd" id="2_du31s"]
+[ext_resource type="Texture2D" uid="uid://r1lltmcue7t1" path="res://asset/texture/environment/Sky.png" id="3_d073j"]
+[ext_resource type="Texture2D" uid="uid://bfb2slsr1piqf" path="res://asset/texture/environment/Background.png" id="4_61h51"]
+[ext_resource type="Texture2D" uid="uid://b4q38gf8ekmbp" path="res://asset/texture/environment/Midground.png" id="5_ys7yx"]
+[ext_resource type="SpriteFrames" uid="uid://bv5hgu4yn2735" path="res://resource/ui/player_idle.tres" id="6_ibf6s"]
+[ext_resource type="Texture2D" uid="uid://c4t7amkr4f87p" path="res://asset/texture/environment/Foreground.png" id="7_xceea"]
+[ext_resource type="PackedScene" path="res://scene/post_processing/bloom.tscn" id="8_5ehut"]
+[ext_resource type="PackedScene" path="res://scene/post_processing/crt.tscn" id="9_jyspg"]
+[ext_resource type="PackedScene" path="res://scene/post_processing/screen_fade.tscn" id="10_7wr7t"]
+
+[node name="MainMenu" type="Control" unique_id=868266038 node_paths=PackedStringArray("title_label", "play_button", "options_button", "quit_button", "options_panel", "options_back_button", "fullscreen_toggle", "screen_fade")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_du31s")
+script = ExtResource("2_du31s")
+title_label = NodePath("Ui/Root/Margin/Overlay/Column/Title")
+play_button = NodePath("Ui/Root/Margin/Overlay/Column/Menu/Play")
+options_button = NodePath("Ui/Root/Margin/Overlay/Column/Menu/Options")
+quit_button = NodePath("Ui/Root/Margin/Overlay/Column/Menu/Quit")
+options_panel = NodePath("Ui/Root/OptionsPanel")
+options_back_button = NodePath("Ui/Root/OptionsPanel/Body/Back")
+fullscreen_toggle = NodePath("Ui/Root/OptionsPanel/Body/FullscreenRow/Toggle")
+screen_fade = NodePath("ScreenFade")
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=540621425]
+layer = 0
+
+[node name="Parallax" type="Node2D" parent="Backdrop" unique_id=2080624614]
+position = Vector2(0, -300)
+scale = Vector2(2, 2)
+
+[node name="Sky" type="Parallax2D" parent="Backdrop/Parallax" unique_id=684981246]
+scroll_scale = Vector2(0.1, 1)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(-2, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Backdrop/Parallax/Sky" unique_id=796951653]
+position = Vector2(0, 104)
+texture = ExtResource("3_d073j")
+centered = false
+
+[node name="Background" type="Parallax2D" parent="Backdrop/Parallax" unique_id=181081611]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(-4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Backdrop/Parallax/Background" unique_id=195524789]
+position = Vector2(0, 104)
+texture = ExtResource("4_61h51")
+centered = false
+
+[node name="Midground" type="Parallax2D" parent="Backdrop/Parallax" unique_id=458803003]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(-7, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Backdrop/Parallax/Midground" unique_id=1443222922]
+position = Vector2(0, 104)
+texture = ExtResource("5_ys7yx")
+centered = false
+
+[node name="Foreground" type="Parallax2D" parent="Backdrop/Parallax" unique_id=725236826]
+scroll_scale = Vector2(0.7, 1)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(-11, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Backdrop/Parallax/Foreground" unique_id=968370184]
+texture_repeat = 2
+position = Vector2(0, 104)
+texture = ExtResource("7_xceea")
+centered = false
+
+[node name="Tint" type="CanvasModulate" parent="Backdrop" unique_id=877729448]
+color = Color(0.62, 0.62, 0.72, 1)
+
+[node name="Hero" type="AnimatedSprite2D" parent="Backdrop" unique_id=3889643]
+position = Vector2(480, 300)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("6_ibf6s")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(2, -15.5)
+flip_h = true
+
+[node name="Bloom" parent="." unique_id=457738870 instance=ExtResource("8_5ehut")]
+
+[node name="Crt" parent="." unique_id=1434026007 instance=ExtResource("9_jyspg")]
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=1881431431]
+layer = 200
+
+[node name="Root" type="Control" parent="Ui" unique_id=275328755]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_du31s")
+
+[node name="Margin" type="MarginContainer" parent="Ui/Root" unique_id=1453064786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 48
+
+[node name="Overlay" type="VBoxContainer" parent="Ui/Root/Margin" unique_id=1382414249]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Column" type="VBoxContainer" parent="Ui/Root/Margin/Overlay" unique_id=1369033531]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Title" type="Label" parent="Ui/Root/Margin/Overlay/Column" unique_id=1938318350]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.94509804, 0.89411765, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.03137255, 0.047058824, 1)
+theme_override_constants/line_spacing = -4
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "ACTION
+PLATFORMER"
+
+[node name="Rule" type="HSeparator" parent="Ui/Root/Margin/Overlay/Column" unique_id=186297314]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Subtitle" type="Label" parent="Ui/Root/Margin/Overlay/Column" unique_id=41558870]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.5803922, 0.6509804, 1)
+theme_override_font_sizes/font_size = 10
+text = "A GOTHIC ACTION PLATFORMER"
+
+[node name="Spacer" type="Control" parent="Ui/Root/Margin/Overlay/Column" unique_id=842314238]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Menu" type="VBoxContainer" parent="Ui/Root/Margin/Overlay/Column" unique_id=1799552367]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Play" type="Button" parent="Ui/Root/Margin/Overlay/Column/Menu" unique_id=947517284]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "PLAY"
+alignment = 0
+
+[node name="Options" type="Button" parent="Ui/Root/Margin/Overlay/Column/Menu" unique_id=34996635]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "OPTIONS"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Ui/Root/Margin/Overlay/Column/Menu" unique_id=199615343]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "QUIT"
+alignment = 0
+
+[node name="Hint" type="Label" parent="Ui/Root/Margin/Overlay" unique_id=1094764537]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.5803922, 0.6509804, 1)
+theme_override_font_sizes/font_size = 10
+text = "↑ ↓  SELECT        ENTER  CONFIRM"
+vertical_alignment = 1
+
+[node name="OptionsPanel" type="PanelContainer" parent="Ui/Root" unique_id=1859155383]
+visible = false
+custom_minimum_size = Vector2(232, 0)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -211.0
+offset_top = -68.0
+offset_right = -36.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="VBoxContainer" parent="Ui/Root/OptionsPanel" unique_id=375717983]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Ui/Root/OptionsPanel/Body" unique_id=1866756838]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.94509804, 0.89411765, 1)
+theme_override_font_sizes/font_size = 18
+text = "OPTIONS"
+
+[node name="Rule" type="HSeparator" parent="Ui/Root/OptionsPanel/Body" unique_id=1166933557]
+layout_mode = 2
+
+[node name="FullscreenRow" type="HBoxContainer" parent="Ui/Root/OptionsPanel/Body" unique_id=1739046078]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=2103919366]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "FULLSCREEN"
+vertical_alignment = 1
+
+[node name="Gap" type="Control" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=767928611]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Toggle" type="CheckButton" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=515370711]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Ui/Root/OptionsPanel/Body" unique_id=1429604363]
+layout_mode = 2
+text = "BACK"
+
+[node name="ScreenFade" parent="." unique_id=590124411 instance=ExtResource("10_7wr7t")]
+layer = 300
