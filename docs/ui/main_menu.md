@@ -12,7 +12,8 @@ MainMenu                       (Control, full rect, ui_theme applied)
 │   │   ├── Midground          (Parallax2D → Sprite2D, autoscroll -7)
 │   │   └── Foreground         (Parallax2D → Sprite2D, autoscroll -11)
 │   ├── Tint                   (CanvasModulate, dusk tint)
-│   └── Hero                   (AnimatedSprite2D, idle, scale 3)
+│   ├── Hero                   (AnimatedSprite2D, idle, scale 3)
+│   └── Snow                   (Node2D, 320/180, two GPUParticles2D: Far, Near)
 ├── Bloom                      (scene/post_processing/bloom.tscn, layer 100)
 ├── Crt                        (scene/post_processing/crt.tscn, layer 100)
 ├── Ui                         (CanvasLayer, layer 200)
@@ -72,6 +73,55 @@ dusk; it only affects the layer it sits in, so the UI above is untouched.
 idle cells of `character_recolored_no_vfx.png` — played on an `AnimatedSprite2D`
 with `offset (-15.5)` and `flip_h`. It is the same art the player uses, standing
 in the graveyard.
+
+## Snow
+
+`Backdrop/Snow` holds the falling-snow weather. It sits in the `Backdrop`
+`CanvasLayer` (layer 0) so it is tinted by `Tint`, gets caught by `Bloom`, and
+stays behind the UI — the same treatment the world art gets.
+
+Two `GPUParticles2D` emitters fake depth:
+
+| Node | amount | lifetime | scale | velocity | colour |
+| --- | --- | --- | --- | --- | --- |
+| `Far` | 300 | 10 s | 0.7–1.1 | 12–20 px/s + gravity 14 | `#E8F0FF` @ 80 % |
+| `Near` | 52 | 6 s | 1.4–2.2 | 26–38 px/s + gravity 20 | `#FFFFFF` @ 100 % |
+
+Both use `emission_shape = box` with `emission_box_extents = (340, 210)` centred
+on the node at `(320, 180)`, i.e. a box slightly larger than the 640×360
+viewport, so flakes never spawn visibly inside the frame. `preprocess = lifetime`
+fills the field on the first frame, `randomness = 0.65` breaks up the regular
+emission grid and `lifetime_randomness = 0.7` keeps births/deaths desynchronised.
+
+`direction` is tilted (`0.2, 1` for `Far`, `-0.12, 1` for `Near`) so the two
+layers drift against each other, and turbulence
+(`noise_scale` 45/60, `noise_strength` 10/14, low `influence`) adds the sideways
+sway. `local_coords` is off, so flakes fall in screen space and do not travel
+with the emitter.
+
+### The flake is a 2×2 white pixel, not a texture file
+
+`resource/fx/snow_flake.tres` is a `GradientTexture2D` — width 2, height 2, a
+gradient with two identical white stops. That makes a single flat white texel
+block, which is exactly the "one pixel of snow" the pixel-art look wants: with
+particle `scale` 0.7–2.2 it renders as crisp 1–4 px squares that cost nothing to
+author. Same trick as `scene/character/bullet.tscn`, which draws its bullet with
+a 3×1 white `GradientTexture2D`.
+
+Alpha fade is a `Gradient` in `process_material.color_ramp` (transparent → opaque
+by 15 % of life → opaque until 75 % → transparent), so flakes appear and vanish
+instead of popping in and out at the edges of the box.
+
+### Tuning
+
+| Knob | Effect |
+| --- | --- |
+| `Far/Near.amount` | snowfall density per layer |
+| `Far/Near.scale_min/max` | flake size (2 px texture × scale) |
+| `process_material.color.a` | brightness of the layer; the `Tint` modulate dims it further |
+| `process_material.initial_velocity_*`, `gravity.y` | fall speed |
+| `process_material.turbulence_*` | how much the flakes sway |
+| `emission_box_extents` | area the snow covers (keep wider than the viewport) |
 
 ## Buttons and navigation
 
