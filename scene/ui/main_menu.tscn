@@ -65,7 +65,7 @@ turbulence_noise_scale = 60.0
 turbulence_influence_min = 0.06
 turbulence_influence_max = 0.16
 
-[node name="MainMenu" type="Control" unique_id=868266038 node_paths=PackedStringArray("title_label", "play_button", "options_button", "quit_button", "options_panel", "options_back_button", "fullscreen_toggle", "screen_fade")]
+[node name="MainMenu" type="Control" unique_id=868266038 node_paths=PackedStringArray("title_label", "play_button", "options_button", "quit_button", "options_panel", "options_back_button", "fullscreen_toggle", "crt_toggle", "crt", "screen_fade")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,6 +81,8 @@ quit_button = NodePath("Ui/Root/Margin/Overlay/Column/Menu/Quit")
 options_panel = NodePath("Ui/Root/OptionsPanel")
 options_back_button = NodePath("Ui/Root/OptionsPanel/Body/Back")
 fullscreen_toggle = NodePath("Ui/Root/OptionsPanel/Body/FullscreenRow/Toggle")
+crt_toggle = NodePath("Ui/Root/OptionsPanel/Body/CrtRow/Toggle")
+crt = NodePath("Crt")
 screen_fade = NodePath("ScreenFade")
 
 [node name="Backdrop" type="CanvasLayer" parent="." unique_id=540621425]
@@ -259,24 +261,16 @@ alignment = 0
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6039216, 0.5803922, 0.6509804, 1)
 theme_override_font_sizes/font_size = 10
-text = "↑ ↓  SELECT        ENTER  CONFIRM"
+text = "↑ ↓  (SELECT)        ENTER  (CONFIRM)"
 vertical_alignment = 1
 
 [node name="OptionsPanel" type="PanelContainer" parent="Ui/Root" unique_id=1859155383]
-visible = false
 custom_minimum_size = Vector2(232, 0)
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -211.0
-offset_top = -68.0
-offset_right = -36.0
-offset_bottom = 68.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 375.0
+offset_top = 45.0
+offset_right = 607.0
+offset_bottom = 181.0
 
 [node name="Body" type="VBoxContainer" parent="Ui/Root/OptionsPanel" unique_id=375717983]
 layout_mode = 2
@@ -297,16 +291,28 @@ theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=2103919366]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
 text = "FULLSCREEN"
 vertical_alignment = 1
 
-[node name="Gap" type="Control" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=767928611]
+[node name="Toggle" type="CheckButton" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=515370711]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+
+[node name="CrtRow" type="HBoxContainer" parent="Ui/Root/OptionsPanel/Body" unique_id=99736333]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Ui/Root/OptionsPanel/Body/CrtRow" unique_id=599331658]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "CRT"
+vertical_alignment = 1
 
-[node name="Toggle" type="CheckButton" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=515370711]
+[node name="Toggle" type="CheckButton" parent="Ui/Root/OptionsPanel/Body/CrtRow" unique_id=44390779]
+custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 
 [node name="Back" type="Button" parent="Ui/Root/OptionsPanel/Body" unique_id=1429604363]

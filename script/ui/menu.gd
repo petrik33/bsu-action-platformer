@@ -10,14 +10,14 @@ const SETTINGS_PATH := "user://settings.cfg"
 @export var options_panel: PanelContainer
 @export var options_back_button: Button
 @export var fullscreen_toggle: CheckButton
+@export var crt_toggle: CheckButton
+@export var crt: PostProcessEffect
 @export var screen_fade: PostProcessEffect
 
 var _leaving := false
 
 
 func _ready() -> void:
-	title_label.text = String(ProjectSettings.get_setting("application/config/name", "Action Platformer")).to_upper().replace(" ", "\n")
-
 	options_panel.hide()
 
 	play_button.pressed.connect(_on_play_pressed)
@@ -25,6 +25,7 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 	options_back_button.pressed.connect(_close_options)
 	fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
+	crt_toggle.toggled.connect(_on_crt_toggled)
 
 	_load_settings()
 	play_button.grab_focus()
@@ -103,15 +104,24 @@ func _load_settings() -> void:
 	config.load(SETTINGS_PATH)
 
 	_set_fullscreen(bool(config.get_value("video", "fullscreen", false)))
+	_enable_crt(bool(config.get_value("video", "crt", true)))
 	fullscreen_toggle.set_pressed_no_signal(is_fullscreen())
+	crt_toggle.set_pressed_no_signal(crt.visible)
 
 
 func _on_fullscreen_toggled(pressed: bool) -> void:
 	_set_fullscreen(pressed)
+	_save_value("video", "fullscreen", pressed)
 
+func _on_crt_toggled(pressed: bool) -> void:
+	_enable_crt(pressed)
+	_save_value("video", "crt", pressed)
+
+
+func _save_value(section: String, key: String, value: Variant) -> void:
 	var config := ConfigFile.new()
 	config.load(SETTINGS_PATH)
-	config.set_value("video", "fullscreen", pressed)
+	config.set_value(section, key, value)
 	config.save(SETTINGS_PATH)
 
 
@@ -119,6 +129,9 @@ func _set_fullscreen(enabled: bool) -> void:
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_MAXIMIZED
 	if DisplayServer.window_get_mode() != mode:
 		DisplayServer.window_set_mode(mode)
+
+func _enable_crt(enabled: bool) -> void:
+	crt.visible = enabled
 
 
 func is_fullscreen() -> bool:
