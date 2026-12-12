@@ -1,7 +1,6 @@
 class_name GameFx extends Node
 
 @export var damage_effect: PostProcessEffect
-@export var fade_effect: PostProcessEffect
 @export var damage_flash_enabled: bool = true
 @export var damage_flash_peak: float = 0.9
 @export var damage_flash_duration: float = 0.35
@@ -31,12 +30,6 @@ func fade(effect: PostProcessEffect, value: float, duration: float = 0.3) -> Twe
 	_tweens[effect] = tween
 	return tween
 
-
-## Fades the screen to `value` (1 = covered) and waits for the fade to finish.
-func fade_screen(value: float, duration: float = 0.3) -> void:
-	var tween := fade(fade_effect, value, duration)
-	if tween != null:
-		await tween.finished
 
 func pulse(effect: PostProcessEffect, peak: float = 1.0, duration: float = 0.25) -> void:
 	if effect == null:

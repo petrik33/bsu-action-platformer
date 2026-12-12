@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dtnb2dinhmrsf"]
+
+[ext_resource type="Script" uid="uid://rq3cavk5p382" path="res://script/ui/scene_transition.gd" id="1_va7oc"]
+[ext_resource type="PackedScene" path="res://scene/post_processing/screen_fade.tscn" id="2_scgmy"]
+
+[node name="Transition" type="CanvasLayer" unique_id=306337728 node_paths=PackedStringArray("fade")]
+script = ExtResource("1_va7oc")
+fade = NodePath("Fade")
+
+[node name="Fade" parent="." unique_id=1880040672 instance=ExtResource("2_scgmy")]
+layer = 1000

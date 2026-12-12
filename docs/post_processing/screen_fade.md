@@ -21,24 +21,27 @@ fade also hides bloom and CRT lines instead of sitting between them.
 
 ## Driving the transition
 
-`GameShell.change_level()` runs the sequence:
+The effect is owned by the **`Transition` autoload**
+(`scene/scene_transition.tscn`), not by any scene. That is the whole point:
+a fade that lives inside a scene is freed at the same moment the scene it is
+supposed to cover is freed. Level→level swaps inside the shell just call it:
 
 ```gdscript
 if level != null:
-    await _fade_screen(1.0)   # fade out
+    await _fade_screen(1.0)    # fade out
 
 _unload_level()
-_load_level(level_path)
+await _load_level(level_path)
 
-await _fade_screen(0.0)       # fade in
+await _fade_screen(0.0)        # fade in
 ```
 
 `GameShell.fade_duration` (0.25 s) sets both halves. `_changing_level` guards
 the coroutine so a second exit trigger during the fade is ignored.
 
-The scene ships with `strength = 1.0` and the effect is the **last** child of
-`PostProcessing`, so it gets the highest layer. That means:
-
-- the very first `change_level()` has nothing to fade out, it only fades in from
-  a covered screen, so the game never shows a frame of the unprocessed world;
-- nothing drawn earlier in the stack can appear over the black.
+The scene ships with `strength = 1.0`, so every root that spawns — the menu, the
+game shell, a level run directly with F5 — starts covered and only has to fade
+in; the game never shows a frame of the unprocessed world. `Transition` re-covers
+the screen (and waits for it to reach 1.0) before any `change_scene_to_packed`,
+so the viewport clear colour never appears between roots either. The fade runs on
+layer `1000`, above every post-process pass and every UI layer.

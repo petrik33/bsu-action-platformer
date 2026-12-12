@@ -12,24 +12,13 @@ const SETTINGS_PATH := "user://settings.cfg"
 @export var fullscreen_toggle: CheckButton
 @export var crt_toggle: CheckButton
 @export var crt: PostProcessEffect
-@export var screen_fade: PostProcessEffect
 
 var _leaving := false
 
 
 func _ready() -> void:
-	options_panel.hide()
-
-	play_button.pressed.connect(_on_play_pressed)
-	options_button.pressed.connect(_open_options)
-	quit_button.pressed.connect(_on_quit_pressed)
-	options_back_button.pressed.connect(_close_options)
-	fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
-	crt_toggle.toggled.connect(_on_crt_toggled)
-
 	_load_settings()
 	play_button.grab_focus()
-	_fade_in()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -40,27 +29,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_close_options()
 
 
-func _fade_in() -> void:
-	if screen_fade == null:
-		return
-	var tween := create_tween()
-	tween.tween_method(screen_fade.set_strength, screen_fade.get_strength(), 0.0, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-
-
 func _on_play_pressed() -> void:
 	if _leaving:
 		return
 	_leaving = true
 	_set_menu_disabled(true)
 
-	if screen_fade != null:
-		var tween := create_tween()
-		tween.tween_method(screen_fade.set_strength, screen_fade.get_strength(), 1.0, 0.4).set_trans(Tween.TRANS_SINE)
-		await tween.finished
-
-	var error := get_tree().change_scene_to_file(GAME_SCENE)
-	if error != OK:
-		push_error("MainMenu: could not open %s (error %d)." % [GAME_SCENE, error])
+	if await Transition.change_scene(GAME_SCENE) != OK:
 		_leaving = false
 		_set_menu_disabled(false)
 
@@ -71,11 +46,7 @@ func _on_quit_pressed() -> void:
 	_leaving = true
 	_set_menu_disabled(true)
 
-	if screen_fade != null:
-		var tween := create_tween()
-		tween.tween_method(screen_fade.set_strength, screen_fade.get_strength(), 1.0, 0.3)
-		await tween.finished
-
+	await Transition.fade_to(1.0, 0.3)
 	get_tree().quit()
 
 
@@ -96,22 +67,18 @@ func _set_menu_disabled(disabled: bool) -> void:
 	options_button.disabled = disabled
 	quit_button.disabled = disabled
 
-
-# --- settings -------------------------------------------------------------
-
 func _load_settings() -> void:
 	var config := ConfigFile.new()
 	config.load(SETTINGS_PATH)
 
-	_set_fullscreen(bool(config.get_value("video", "fullscreen", false)))
 	_enable_crt(bool(config.get_value("video", "crt", true)))
-	fullscreen_toggle.set_pressed_no_signal(is_fullscreen())
+	
+	fullscreen_toggle.set_pressed_no_signal(_is_fullscreen())
 	crt_toggle.set_pressed_no_signal(crt.visible)
 
 
 func _on_fullscreen_toggled(pressed: bool) -> void:
 	_set_fullscreen(pressed)
-	_save_value("video", "fullscreen", pressed)
 
 func _on_crt_toggled(pressed: bool) -> void:
 	_enable_crt(pressed)
@@ -134,6 +101,6 @@ func _enable_crt(enabled: bool) -> void:
 	crt.visible = enabled
 
 
-func is_fullscreen() -> bool:
+func _is_fullscreen() -> bool:
 	var mode := DisplayServer.window_get_mode()
 	return mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN

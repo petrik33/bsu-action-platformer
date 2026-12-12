@@ -196,5 +196,4 @@ func exit_water() -> void:
 | Method | Purpose |
 | --- | --- |
 | `fade(effect, value, duration)` | Animate an effect's strength; returns the `Tween` |
-| `fade_screen(value, duration)` | Fade the screen effect and await it (`1` = covered) |
 | `pulse(effect, peak, duration)` | One-shot ramp up and back to 0 |

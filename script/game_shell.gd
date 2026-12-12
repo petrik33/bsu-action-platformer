@@ -6,6 +6,8 @@ class_name GameShell extends Node
 @export var fx: GameFx
 @export var fade_duration: float = 0.25
 
+var ready_to_show := false
+
 @onready var hud: Hud = $Hud
 
 var state: PlayerState
@@ -19,13 +21,16 @@ func _ready() -> void:
 	state = starting_state
 	if start_level.is_empty():
 		push_error("GameShell: start_level is not set.")
+		ready_to_show = true
 		return
-	change_level(start_level)
+	_boot()
+
+func _boot() -> void:
+	await _load_level(start_level)
+	ready_to_show = true
+	await Transition.fade_in()
 
 
-## Fades the screen out, swaps the level and fades back in.
-## The screen starts covered (ScreenFade strength = 1), so the first call only
-## has to fade in.
 func change_level(level_path: String) -> void:
 	if level_path.is_empty():
 		push_error("GameShell: tried to load an empty level path.")
@@ -38,23 +43,17 @@ func change_level(level_path: String) -> void:
 		state = PlayerState.capture(player)
 
 	if level != null:
-		await _fade_screen(1.0)
+		await Transition.fade_out(fade_duration)
 
 	_unload_level()
-	_load_level(level_path)
+	await _load_level(level_path)
 
-	await _fade_screen(0.0)
+	await Transition.fade_in(fade_duration)
 	_changing_level = false
 
 
-func _fade_screen(value: float) -> void:
-	if fx == null:
-		return
-	await fx.fade_screen(value, fade_duration)
-
-
 func _load_level(level_path: String) -> void:
-	var packed := load(level_path) as PackedScene
+	var packed := await Transition.load_packed(level_path)
 	if packed == null:
 		push_error("GameShell: no scene at %s." % level_path)
 		return

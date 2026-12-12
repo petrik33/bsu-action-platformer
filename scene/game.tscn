@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" path="res://scene/post_processing/damage_vignette.tscn" id="14_81276"]
 [ext_resource type="PackedScene" path="res://scene/post_processing/bloom.tscn" id="15_ve786"]
 [ext_resource type="PackedScene" path="res://scene/post_processing/crt.tscn" id="16_0lu6w"]
-[ext_resource type="PackedScene" path="res://scene/post_processing/screen_fade.tscn" id="17_fade0"]
 
 [node name="Game" type="Node2D" unique_id=220446193 node_paths=PackedStringArray("level_container", "fx")]
 script = ExtResource("1_qpk70")
@@ -17,10 +16,9 @@ fx = NodePath("Controllers/Fx")
 
 [node name="Controllers" type="Node" parent="." unique_id=922830446]
 
-[node name="Fx" type="Node" parent="Controllers" unique_id=441308945 node_paths=PackedStringArray("damage_effect", "fade_effect")]
+[node name="Fx" type="Node" parent="Controllers" unique_id=441308945 node_paths=PackedStringArray("damage_effect")]
 script = ExtResource("1_5g16k")
 damage_effect = NodePath("../../PostProcessing/DamageVignette")
-fade_effect = NodePath("../../ScreenFade/Effect")
 metadata/_custom_type_script = "uid://bdprs63jms6t4"
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=1783920117 groups=["projectiles"]]
@@ -39,10 +37,3 @@ strength = 0.0
 [node name="Crt" parent="PostProcessing" unique_id=348960091 instance=ExtResource("16_0lu6w")]
 
 [node name="Hud" parent="." unique_id=2141957466 instance=ExtResource("8_ll5lq")]
-
-[node name="ScreenFade" type="Node" parent="." unique_id=1333911529]
-script = ExtResource("13_ve786")
-base_layer = 300
-metadata/_custom_type_script = "uid://cf11sfwiac02b"
-
-[node name="Effect" parent="ScreenFade" unique_id=348960092 instance=ExtResource("17_fade0")]

@@ -25,8 +25,11 @@ MainMenu                       (Control, full rect, ui_theme applied)
 │       │       │   └── Menu (Play, Options, Quit)
 │       │       └── Hint       (bottom-left key legend)
 │       └── OptionsPanel       (PanelContainer, right side, hidden)
-└── ScreenFade                 (screen_fade.tscn, layer 300)
 ```
+
+The screen fade is **not** in this scene. It lives in the `Transition` autoload
+(`scene/scene_transition.tscn`), which outlives every scene change and covers
+the swap — see [scene_transition.md](scene_transition.md).
 
 ## Nothing is drawn by hand
 
@@ -138,13 +141,14 @@ instead of popping in and out at the edges of the box.
 
 | Button | Behaviour |
 | --- | --- |
-| `Play` | Tweens `ScreenFade` to 1, then `change_scene_to_file("res://scene/game.tscn")` |
+| `Play` | `await Transition.change_scene("res://scene/game.tscn")`: fade out, threaded load, swap, fade in |
 | `Options` | Shows the dialog, disables the menu entries |
-| `Quit` | Fades to black, then `get_tree().quit()` |
+| `Quit` | `await Transition.fade_to(1.0, 0.3)`, then `get_tree().quit()` |
 
-Both transitions reuse `scene/post_processing/screen_fade.tscn`. `GameShell`
-already starts every level from a covered screen, so the hand-off is seamless:
-the menu fades out, the game fades in.
+Both transitions go through the same `screen_fade.tscn` that the `Transition`
+autoload owns. `change_scene_to_packed` only runs while the screen is fully
+covered, and the cover is not lifted until the incoming scene has drawn its
+first frame, so the viewport clear colour never shows between roots.
 
 ## Options
 
@@ -168,11 +172,10 @@ The menu keeps the game's stack so the CRT and the fade behave identically:
 | 0 | `Backdrop` (world art, tint, hero) |
 | 100 | `Bloom`, `Crt` |
 | 200 | `Ui` |
-| 300 | `ScreenFade` |
 
 The UI is above the post-process passes for the same reason the HUD is: the
-screen-space shaders must not distort crisp text. `ScreenFade` is above the UI so
-the fade actually covers the menu when Play or Quit is pressed.
+screen-space shaders must not distort crisp text. The fade sits above everything
+at **layer 1000**, in the `Transition` autoload rather than in this scene.
 
 ## Tuning
 

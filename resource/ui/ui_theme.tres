@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://d4ea17t3drxqy"]
 
-[ext_resource type="FontFile" uid="uid://dttjfmmhct8ua" path="res://asset/font/OldeTome.ttf" id="1_e415w"]
+[ext_resource type="FontFile" uid="uid://c0bmxxwm5qj5w" path="res://asset/font/Pixuf.ttf" id="1_e415w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x5stq"]
 content_margin_left = 14.0

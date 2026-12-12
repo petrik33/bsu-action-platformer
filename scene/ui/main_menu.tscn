@@ -10,7 +10,8 @@
 [ext_resource type="PackedScene" path="res://scene/post_processing/bloom.tscn" id="8_5ehut"]
 [ext_resource type="Texture2D" uid="uid://bceu2sa50ncof" path="res://resource/fx/snow_flake.tres" id="8_v5jny"]
 [ext_resource type="PackedScene" path="res://scene/post_processing/crt.tscn" id="9_jyspg"]
-[ext_resource type="PackedScene" path="res://scene/post_processing/screen_fade.tscn" id="10_7wr7t"]
+[ext_resource type="FontFile" uid="uid://dttjfmmhct8ua" path="res://asset/font/OldeTome.ttf" id="10_d073j"]
+[ext_resource type="FontFile" uid="uid://c67w54n6ijn1i" path="res://asset/font/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-Bold.ttf" id="11_61h51"]
 
 [sub_resource type="Gradient" id="Gradient_v5jny"]
 offsets = PackedFloat32Array(0, 0.15, 0.75, 1)
@@ -65,7 +66,7 @@ turbulence_noise_scale = 60.0
 turbulence_influence_min = 0.06
 turbulence_influence_max = 0.16
 
-[node name="MainMenu" type="Control" unique_id=868266038 node_paths=PackedStringArray("title_label", "play_button", "options_button", "quit_button", "options_panel", "options_back_button", "fullscreen_toggle", "crt_toggle", "crt", "screen_fade")]
+[node name="MainMenu" type="Control" unique_id=868266038 node_paths=PackedStringArray("title_label", "play_button", "options_button", "quit_button", "options_panel", "options_back_button", "fullscreen_toggle", "crt_toggle", "crt")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -83,7 +84,6 @@ options_back_button = NodePath("Ui/Root/OptionsPanel/Body/Back")
 fullscreen_toggle = NodePath("Ui/Root/OptionsPanel/Body/FullscreenRow/Toggle")
 crt_toggle = NodePath("Ui/Root/OptionsPanel/Body/CrtRow/Toggle")
 crt = NodePath("Crt")
-screen_fade = NodePath("ScreenFade")
 
 [node name="Backdrop" type="CanvasLayer" parent="." unique_id=540621425]
 layer = 0
@@ -146,7 +146,7 @@ randomness = 0.65
 process_material = SubResource("ParticleProcessMaterial_d073j")
 
 [node name="Hero" type="AnimatedSprite2D" parent="Backdrop" unique_id=3889643]
-position = Vector2(480, 300)
+position = Vector2(397, 300)
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("6_ibf6s")
 animation = &"idle"
@@ -211,9 +211,9 @@ theme_override_colors/font_color = Color(0.9607843, 0.94509804, 0.89411765, 1)
 theme_override_colors/font_outline_color = Color(0.03137255, 0.03137255, 0.047058824, 1)
 theme_override_constants/line_spacing = -4
 theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("10_d073j")
 theme_override_font_sizes/font_size = 34
-text = "ACTION
-PLATFORMER"
+text = "CRESCENDO"
 
 [node name="Rule" type="HSeparator" parent="Ui/Root/Margin/Overlay/Column" unique_id=186297314]
 custom_minimum_size = Vector2(176, 0)
@@ -224,7 +224,8 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6039216, 0.5803922, 0.6509804, 1)
 theme_override_font_sizes/font_size = 10
-text = "A GOTHIC ACTION PLATFORMER"
+text = "BSU 2026/2027 GAME DEV COURSE PROJECT"
+horizontal_alignment = 3
 
 [node name="Spacer" type="Control" parent="Ui/Root/Margin/Overlay/Column" unique_id=842314238]
 custom_minimum_size = Vector2(0, 18)
@@ -264,13 +265,24 @@ theme_override_font_sizes/font_size = 10
 text = "↑ ↓  (SELECT)        ENTER  (CONFIRM)"
 vertical_alignment = 1
 
+[node name="StationHint" type="Label" parent="Ui/Root/Margin" unique_id=18639287]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.5568628, 0.16470589, 0.16470589, 1)
+theme_override_fonts/font = ExtResource("11_61h51")
+theme_override_font_sizes/font_size = 9
+text = "STATION 521"
+vertical_alignment = 1
+
 [node name="OptionsPanel" type="PanelContainer" parent="Ui/Root" unique_id=1859155383]
+visible = false
 custom_minimum_size = Vector2(232, 0)
 layout_mode = 0
-offset_left = 375.0
+offset_left = 341.0
 offset_top = 45.0
-offset_right = 607.0
-offset_bottom = 181.0
+offset_right = 573.0
+offset_bottom = 202.0
 
 [node name="Body" type="VBoxContainer" parent="Ui/Root/OptionsPanel" unique_id=375717983]
 layout_mode = 2
@@ -321,5 +333,9 @@ text = "BACK"
 
 [node name="Crt" parent="." unique_id=1434026007 instance=ExtResource("9_jyspg")]
 
-[node name="ScreenFade" parent="." unique_id=590124411 instance=ExtResource("10_7wr7t")]
-layer = 300
+[connection signal="pressed" from="Ui/Root/Margin/Overlay/Column/Menu/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Ui/Root/Margin/Overlay/Column/Menu/Options" to="." method="_open_options"]
+[connection signal="pressed" from="Ui/Root/Margin/Overlay/Column/Menu/Quit" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="Ui/Root/OptionsPanel/Body/FullscreenRow/Toggle" to="." method="_on_fullscreen_toggled"]
+[connection signal="toggled" from="Ui/Root/OptionsPanel/Body/CrtRow/Toggle" to="." method="_on_crt_toggled"]
+[connection signal="pressed" from="Ui/Root/OptionsPanel/Body/Back" to="." method="_close_options"]
