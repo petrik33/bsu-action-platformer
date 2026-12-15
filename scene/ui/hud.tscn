@@ -40,4 +40,5 @@ theme_override_constants/separation = 3
 layout_mode = 2
 
 [node name="HealthBar" parent="MarginContainer/Overlay/Layout" unique_id=1473853642 instance=ExtResource("3_w1l6y")]
+custom_minimum_size = Vector2(110, 10)
 layout_mode = 2

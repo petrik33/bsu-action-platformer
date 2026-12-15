@@ -8,8 +8,8 @@ script = ExtResource("1_fuj3f")
 bar = NodePath("Bar")
 
 [node name="Bar" parent="." unique_id=1473853642 instance=ExtResource("3_nv3r6")]
-custom_minimum_size = Vector2(26, 4)
+custom_minimum_size = Vector2(26, 3)
 offset_left = -13.0
 offset_top = -38.0
 offset_right = 13.0
-offset_bottom = -34.0
+offset_bottom = -35.0
