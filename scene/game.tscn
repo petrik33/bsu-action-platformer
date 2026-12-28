@@ -3,16 +3,18 @@
 [ext_resource type="Script" uid="uid://bdprs63jms6t4" path="res://script/game_fx.gd" id="1_5g16k"]
 [ext_resource type="Script" uid="uid://cd4ch0sh58pbs" path="res://script/game_shell.gd" id="1_qpk70"]
 [ext_resource type="PackedScene" uid="uid://cm1jpyvdkqwhc" path="res://scene/ui/hud.tscn" id="8_ll5lq"]
+[ext_resource type="PackedScene" path="res://scene/ui/pause_menu.tscn" id="9_pause"]
 [ext_resource type="Script" uid="uid://cf11sfwiac02b" path="res://script/post_processing/post_processing.gd" id="13_ve786"]
 [ext_resource type="PackedScene" path="res://scene/post_processing/damage_vignette.tscn" id="14_81276"]
 [ext_resource type="PackedScene" path="res://scene/post_processing/bloom.tscn" id="15_ve786"]
 [ext_resource type="PackedScene" path="res://scene/post_processing/crt.tscn" id="16_0lu6w"]
 
-[node name="Game" type="Node2D" unique_id=220446193 node_paths=PackedStringArray("level_container", "fx")]
+[node name="Game" type="Node2D" unique_id=220446193 node_paths=PackedStringArray("level_container", "fx", "crt")]
 script = ExtResource("1_qpk70")
 start_level = "res://scene/level/level_01.tscn"
 level_container = NodePath("LevelContainer")
 fx = NodePath("Controllers/Fx")
+crt = NodePath("PostProcessing/Crt")
 
 [node name="Controllers" type="Node" parent="." unique_id=922830446]
 
@@ -37,3 +39,6 @@ strength = 0.0
 [node name="Crt" parent="PostProcessing" unique_id=348960091 instance=ExtResource("16_0lu6w")]
 
 [node name="Hud" parent="." unique_id=2141957466 instance=ExtResource("8_ll5lq")]
+
+[node name="PauseMenu" parent="." node_paths=PackedStringArray("crt") instance=ExtResource("9_pause")]
+crt = NodePath("../PostProcessing/Crt")

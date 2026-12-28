@@ -24,7 +24,7 @@ MainMenu                       (Control, full rect, ui_theme applied)
 │       │       │   ├── Title / Rule / Subtitle / Spacer
 │       │       │   └── Menu (Play, Options, Quit)
 │       │       └── Hint       (bottom-left key legend)
-│       └── OptionsPanel       (PanelContainer, right side, hidden)
+│       └── OptionsPanel       (scene/ui/options_panel.tscn, hidden)
 ```
 
 The screen fade is **not** in this scene. It lives in the `Transition` autoload
@@ -152,16 +152,15 @@ first frame, so the viewport clear colour never shows between roots.
 
 ## Options
 
-The dialog holds a single `CheckButton` for fullscreen. It writes
-`user://settings.cfg` through `ConfigFile` and applies the change immediately with
-`DisplayServer.window_set_mode()` (`FULLSCREEN` when on, `MAXIMIZED` when off —
-the project's window mode). `_load_settings()` reads the same file on startup and
-uses `set_pressed_no_signal()` so restoring the value does not re-trigger the
-handler.
+The dialog is no longer built inside this scene. It is
+`scene/ui/options_panel.tscn`, shared with the pause menu, and `main_menu.tscn`
+only instances and positions it — which is also why the theme has to sit on
+`Ui/Root` rather than on the panel: the instance inherits it from there.
 
-The CRT/Bloom toggles that were prototyped here were dropped: `game_shell.gd`
-would have to read the same file for the setting to survive the scene change, and
-a filter that only affects the menu is worse than no switch at all.
+Both switches (fullscreen, CRT) read and write `user://settings.cfg` through
+`Settings`, and every scene calls `Settings.apply_video(crt)` on boot, so the CRT
+switch set here is already in effect once the game loads. See
+[options.md](options.md).
 
 ## Layer order
 

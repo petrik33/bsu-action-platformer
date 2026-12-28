@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://d0paus3menu1"]
+
+[ext_resource type="Script" path="res://script/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="Theme" uid="uid://d4ea17t3drxqy" path="res://resource/ui/ui_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scene/ui/options_panel.tscn" id="3_opts"]
+[ext_resource type="FontFile" uid="uid://dttjfmmhct8ua" path="res://asset/font/OldeTome.ttf" id="4_font"]
+
+[node name="PauseMenu" type="CanvasLayer" node_paths=PackedStringArray("root", "resume_button", "options_button", "restart_button", "main_menu_button", "quit_button", "options_panel", "crt")]
+layer = 300
+script = ExtResource("1_pause")
+root = NodePath("Root")
+resume_button = NodePath("Root/Margin/Column/Menu/Resume")
+options_button = NodePath("Root/Margin/Column/Menu/Options")
+restart_button = NodePath("Root/Margin/Column/Menu/Restart")
+main_menu_button = NodePath("Root/Margin/Column/Menu/MainMenu")
+quit_button = NodePath("Root/Margin/Column/Menu/Quit")
+options_panel = NodePath("Root/OptionsPanel")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03137255, 0.03137255, 0.0627451, 0.75)
+
+[node name="Margin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 54
+
+[node name="Column" type="VBoxContainer" parent="Root/Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Root/Margin/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.94509804, 0.89411765, 1)
+theme_override_colors/font_outline_color = Color(0.03137255, 0.03137255, 0.047058824, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 34
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Rule" type="HSeparator" parent="Root/Margin/Column"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Spacer" type="Control" parent="Root/Margin/Column"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Menu" type="VBoxContainer" parent="Root/Margin/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Resume" type="Button" parent="Root/Margin/Column/Menu"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "RESUME"
+alignment = 0
+
+[node name="Options" type="Button" parent="Root/Margin/Column/Menu"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "OPTIONS"
+alignment = 0
+
+[node name="Restart" type="Button" parent="Root/Margin/Column/Menu"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "RESTART"
+alignment = 0
+
+[node name="MainMenu" type="Button" parent="Root/Margin/Column/Menu"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "MAIN MENU"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Root/Margin/Column/Menu"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "QUIT"
+alignment = 0
+
+[node name="OptionsPanel" parent="Root" instance=ExtResource("3_opts")]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 101.0
+offset_right = 436.0
+offset_bottom = 258.0
+
+[connection signal="pressed" from="Root/Margin/Column/Menu/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Root/Margin/Column/Menu/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Root/Margin/Column/Menu/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Root/Margin/Column/Menu/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Root/Margin/Column/Menu/Quit" to="." method="_on_quit_pressed"]

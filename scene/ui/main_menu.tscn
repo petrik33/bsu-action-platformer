@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scene/post_processing/crt.tscn" id="9_jyspg"]
 [ext_resource type="FontFile" uid="uid://dttjfmmhct8ua" path="res://asset/font/OldeTome.ttf" id="10_d073j"]
 [ext_resource type="FontFile" uid="uid://c67w54n6ijn1i" path="res://asset/font/JetBrainsMono-2.304/fonts/ttf/JetBrainsMono-Bold.ttf" id="11_61h51"]
+[ext_resource type="PackedScene" path="res://scene/ui/options_panel.tscn" id="12_0ptsn"]
 
 [sub_resource type="Gradient" id="Gradient_v5jny"]
 offsets = PackedFloat32Array(0, 0.15, 0.75, 1)
@@ -66,7 +67,7 @@ turbulence_noise_scale = 60.0
 turbulence_influence_min = 0.06
 turbulence_influence_max = 0.16
 
-[node name="MainMenu" type="Control" unique_id=868266038 node_paths=PackedStringArray("title_label", "play_button", "options_button", "quit_button", "options_panel", "options_back_button", "fullscreen_toggle", "crt_toggle", "crt")]
+[node name="MainMenu" type="Control" unique_id=868266038 node_paths=PackedStringArray("title_label", "play_button", "options_button", "quit_button", "options_panel", "crt")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,9 +81,6 @@ play_button = NodePath("Ui/Root/Margin/Overlay/Column/Menu/Play")
 options_button = NodePath("Ui/Root/Margin/Overlay/Column/Menu/Options")
 quit_button = NodePath("Ui/Root/Margin/Overlay/Column/Menu/Quit")
 options_panel = NodePath("Ui/Root/OptionsPanel")
-options_back_button = NodePath("Ui/Root/OptionsPanel/Body/Back")
-fullscreen_toggle = NodePath("Ui/Root/OptionsPanel/Body/FullscreenRow/Toggle")
-crt_toggle = NodePath("Ui/Root/OptionsPanel/Body/CrtRow/Toggle")
 crt = NodePath("Crt")
 
 [node name="Backdrop" type="CanvasLayer" parent="." unique_id=540621425]
@@ -275,67 +273,15 @@ theme_override_font_sizes/font_size = 9
 text = "STATION 521"
 vertical_alignment = 1
 
-[node name="OptionsPanel" type="PanelContainer" parent="Ui/Root" unique_id=1859155383]
-visible = false
-custom_minimum_size = Vector2(232, 0)
+[node name="OptionsPanel" parent="Ui/Root" instance=ExtResource("12_0ptsn")]
 layout_mode = 0
 offset_left = 341.0
 offset_top = 45.0
 offset_right = 573.0
 offset_bottom = 202.0
 
-[node name="Body" type="VBoxContainer" parent="Ui/Root/OptionsPanel" unique_id=375717983]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Heading" type="Label" parent="Ui/Root/OptionsPanel/Body" unique_id=1866756838]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9607843, 0.94509804, 0.89411765, 1)
-theme_override_font_sizes/font_size = 18
-text = "OPTIONS"
-
-[node name="Rule" type="HSeparator" parent="Ui/Root/OptionsPanel/Body" unique_id=1166933557]
-layout_mode = 2
-
-[node name="FullscreenRow" type="HBoxContainer" parent="Ui/Root/OptionsPanel/Body" unique_id=1739046078]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Label" type="Label" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=2103919366]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
-text = "FULLSCREEN"
-vertical_alignment = 1
-
-[node name="Toggle" type="CheckButton" parent="Ui/Root/OptionsPanel/Body/FullscreenRow" unique_id=515370711]
-custom_minimum_size = Vector2(60, 0)
-layout_mode = 2
-
-[node name="CrtRow" type="HBoxContainer" parent="Ui/Root/OptionsPanel/Body" unique_id=99736333]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Label" type="Label" parent="Ui/Root/OptionsPanel/Body/CrtRow" unique_id=599331658]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
-text = "CRT"
-vertical_alignment = 1
-
-[node name="Toggle" type="CheckButton" parent="Ui/Root/OptionsPanel/Body/CrtRow" unique_id=44390779]
-custom_minimum_size = Vector2(60, 0)
-layout_mode = 2
-
-[node name="Back" type="Button" parent="Ui/Root/OptionsPanel/Body" unique_id=1429604363]
-layout_mode = 2
-text = "BACK"
-
 [node name="Crt" parent="." unique_id=1434026007 instance=ExtResource("9_jyspg")]
 
 [connection signal="pressed" from="Ui/Root/Margin/Overlay/Column/Menu/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="Ui/Root/Margin/Overlay/Column/Menu/Options" to="." method="_open_options"]
+[connection signal="pressed" from="Ui/Root/Margin/Overlay/Column/Menu/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Ui/Root/Margin/Overlay/Column/Menu/Quit" to="." method="_on_quit_pressed"]
-[connection signal="toggled" from="Ui/Root/OptionsPanel/Body/FullscreenRow/Toggle" to="." method="_on_fullscreen_toggled"]
-[connection signal="toggled" from="Ui/Root/OptionsPanel/Body/CrtRow/Toggle" to="." method="_on_crt_toggled"]
-[connection signal="pressed" from="Ui/Root/OptionsPanel/Body/Back" to="." method="_close_options"]

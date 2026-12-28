@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b1opti0nspn1"]
+
+[ext_resource type="Script" path="res://script/ui/options_panel.gd" id="1_opts"]
+
+[node name="OptionsPanel" type="PanelContainer" node_paths=PackedStringArray("fullscreen_toggle", "crt_toggle", "back_button")]
+visible = false
+custom_minimum_size = Vector2(232, 0)
+offset_right = 232.0
+offset_bottom = 157.0
+script = ExtResource("1_opts")
+fullscreen_toggle = NodePath("Body/FullscreenRow/Toggle")
+crt_toggle = NodePath("Body/CrtRow/Toggle")
+back_button = NodePath("Body/Back")
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.94509804, 0.89411765, 1)
+theme_override_font_sizes/font_size = 18
+text = "OPTIONS"
+
+[node name="Rule" type="HSeparator" parent="Body"]
+layout_mode = 2
+
+[node name="FullscreenRow" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Body/FullscreenRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "FULLSCREEN"
+vertical_alignment = 1
+
+[node name="Toggle" type="CheckButton" parent="Body/FullscreenRow"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+
+[node name="CrtRow" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Body/CrtRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "CRT"
+vertical_alignment = 1
+
+[node name="Toggle" type="CheckButton" parent="Body/CrtRow"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Body"]
+layout_mode = 2
+text = "BACK"
+
+[connection signal="toggled" from="Body/FullscreenRow/Toggle" to="." method="_on_fullscreen_toggled"]
+[connection signal="toggled" from="Body/CrtRow/Toggle" to="." method="_on_crt_toggled"]
+[connection signal="pressed" from="Body/Back" to="." method="close"]
