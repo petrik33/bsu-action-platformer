@@ -1,0 +1,602 @@
+[
+ {
+  "cue": "footstep_walk",
+  "file": "asset/audio/sfx/footstep_walk/footstep_walk_01.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Walk_Grass_Mono_01.wav",
+  "sha": "3bbd95e574f33e51"
+ },
+ {
+  "cue": "footstep_walk",
+  "file": "asset/audio/sfx/footstep_walk/footstep_walk_02.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Walk_Grass_Mono_02.wav",
+  "sha": "14fb0f15928776b6"
+ },
+ {
+  "cue": "footstep_walk",
+  "file": "asset/audio/sfx/footstep_walk/footstep_walk_03.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Walk_Grass_Mono_03.wav",
+  "sha": "a66533d602c66ab5"
+ },
+ {
+  "cue": "footstep_walk",
+  "file": "asset/audio/sfx/footstep_walk/footstep_walk_04.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Walk_Grass_Mono_04.wav",
+  "sha": "4ce4da69e148ea3a"
+ },
+ {
+  "cue": "footstep_walk",
+  "file": "asset/audio/sfx/footstep_walk/footstep_walk_05.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Walk_Grass_Mono_05.wav",
+  "sha": "ebc545e97d805bd3"
+ },
+ {
+  "cue": "footstep_walk",
+  "file": "asset/audio/sfx/footstep_walk/footstep_walk_06.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Walk_Grass_Mono_06.wav",
+  "sha": "482df4b781c864c6"
+ },
+ {
+  "cue": "footstep_run",
+  "file": "asset/audio/sfx/footstep_run/footstep_run_01.wav",
+  "length": 0.408,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Grass_Run_01.wav",
+  "sha": "906c1c1754da310c"
+ },
+ {
+  "cue": "footstep_run",
+  "file": "asset/audio/sfx/footstep_run/footstep_run_02.wav",
+  "length": 0.409,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Grass_Run_02.wav",
+  "sha": "cbc35df2204aa12a"
+ },
+ {
+  "cue": "footstep_run",
+  "file": "asset/audio/sfx/footstep_run/footstep_run_03.wav",
+  "length": 0.383,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Grass_Run_03.wav",
+  "sha": "6ae661f6fa246b31"
+ },
+ {
+  "cue": "footstep_run",
+  "file": "asset/audio/sfx/footstep_run/footstep_run_04.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Grass_Run_04.wav",
+  "sha": "db534eaebbc4f77f"
+ },
+ {
+  "cue": "footstep_run",
+  "file": "asset/audio/sfx/footstep_run/footstep_run_05.wav",
+  "length": 0.45,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Grass_Run_05.wav",
+  "sha": "57142809b1c66d27"
+ },
+ {
+  "cue": "footstep_run",
+  "file": "asset/audio/sfx/footstep_run/footstep_run_06.wav",
+  "length": 0.445,
+  "pack": "Essentials Series - Free Sound Effects",
+  "author": "NOX SOUND",
+  "url": "https://nox-sound-design.itch.io/essentials-series-free-sound-effect",
+  "source": "Footsteps_Grass_Run_06.wav",
+  "sha": "d698e9757ac0af77"
+ },
+ {
+  "cue": "jump",
+  "file": "asset/audio/sfx/jump/jump_01.wav",
+  "length": 0.55,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "jump_01.wav",
+  "sha": "6f4d69d9822c3800"
+ },
+ {
+  "cue": "jump",
+  "file": "asset/audio/sfx/jump/jump_02.wav",
+  "length": 0.55,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "jump_02.wav",
+  "sha": "855431e1cccd7d12"
+ },
+ {
+  "cue": "jump",
+  "file": "asset/audio/sfx/jump/jump_03.wav",
+  "length": 0.55,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "jump_03.wav",
+  "sha": "a78e94ca8c4d0e8c"
+ },
+ {
+  "cue": "double_jump",
+  "file": "asset/audio/sfx/double_jump/double_jump_01.wav",
+  "length": 0.55,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "double_jump_01.wav",
+  "sha": "0af7417976d669b9"
+ },
+ {
+  "cue": "double_jump",
+  "file": "asset/audio/sfx/double_jump/double_jump_02.wav",
+  "length": 0.55,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "double_jump_02.wav",
+  "sha": "0d38ce66dda6ab59"
+ },
+ {
+  "cue": "double_jump",
+  "file": "asset/audio/sfx/double_jump/double_jump_03.wav",
+  "length": 0.55,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "double_jump_03.wav",
+  "sha": "0ffbee3864d3559f"
+ },
+ {
+  "cue": "land",
+  "file": "asset/audio/sfx/land/land_01.wav",
+  "length": 0.5,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "land_01.wav",
+  "sha": "95ef272c93c9a72b"
+ },
+ {
+  "cue": "land",
+  "file": "asset/audio/sfx/land/land_02.wav",
+  "length": 0.5,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "land_02.wav",
+  "sha": "f85e94a5a183dc67"
+ },
+ {
+  "cue": "land",
+  "file": "asset/audio/sfx/land/land_03.wav",
+  "length": 0.5,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "land_03.wav",
+  "sha": "c95605788623a3d7"
+ },
+ {
+  "cue": "dash",
+  "file": "asset/audio/sfx/dash/dash_01.wav",
+  "length": 0.5,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "dash_01.wav",
+  "sha": "4e9719957553c1a5"
+ },
+ {
+  "cue": "dash",
+  "file": "asset/audio/sfx/dash/dash_02.wav",
+  "length": 0.5,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "dash_02.wav",
+  "sha": "4915527b98635e97"
+ },
+ {
+  "cue": "dash",
+  "file": "asset/audio/sfx/dash/dash_03.wav",
+  "length": 0.5,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "dash_03.wav",
+  "sha": "6fb3f45d0f2f63a3"
+ },
+ {
+  "cue": "sword_swing",
+  "file": "asset/audio/sfx/sword_swing/sword_swing_01.wav",
+  "length": 0.45,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "sword_swing_01.wav",
+  "sha": "86a74c06a953b0aa"
+ },
+ {
+  "cue": "sword_hit",
+  "file": "asset/audio/sfx/sword_hit/sword_hit_01.wav",
+  "length": 0.3,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "sword_hit_01.wav",
+  "sha": "90d603a08bca05a6"
+ },
+ {
+  "cue": "enemy_hit",
+  "file": "asset/audio/sfx/enemy_hit/enemy_hit_01.wav",
+  "length": 0.45,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "enemy_hit_01.wav",
+  "sha": "c31c0a7ccbd8d769"
+ },
+ {
+  "cue": "enemy_death",
+  "file": "asset/audio/sfx/enemy_death/enemy_death_01.wav",
+  "length": 2.6,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "enemy_death_01.wav",
+  "sha": "6c6cc94acd871b57"
+ },
+ {
+  "cue": "enemy_alert",
+  "file": "asset/audio/sfx/enemy_alert/enemy_alert_01.wav",
+  "length": 1.1,
+  "pack": "Monster Voice Pack",
+  "author": "LAZY SPAR7AN GAMES",
+  "url": "https://lazyspar7an.itch.io/free-monster-voice-pack-growls-grunts-death-sounds-wav",
+  "source": "001Act.wav",
+  "sha": "920aa7eeeb91e76e"
+ },
+ {
+  "cue": "enemy_attack",
+  "file": "asset/audio/sfx/enemy_attack/enemy_attack_01.wav",
+  "length": 0.771,
+  "pack": "Monster Voice Pack",
+  "author": "LAZY SPAR7AN GAMES",
+  "url": "https://lazyspar7an.itch.io/free-monster-voice-pack-growls-grunts-death-sounds-wav",
+  "source": "001Attack.wav",
+  "sha": "c8089ae63c04e544"
+ },
+ {
+  "cue": "enemy_attack",
+  "file": "asset/audio/sfx/enemy_attack/enemy_attack_02.wav",
+  "length": 0.842,
+  "pack": "Monster Voice Pack",
+  "author": "LAZY SPAR7AN GAMES",
+  "url": "https://lazyspar7an.itch.io/free-monster-voice-pack-growls-grunts-death-sounds-wav",
+  "source": "redman1Attack.wav",
+  "sha": "cd71a64552608cc3"
+ },
+ {
+  "cue": "hurt",
+  "file": "asset/audio/sfx/hurt/hurt_01.wav",
+  "length": 0.204,
+  "pack": "EFFORT SOUNDS (Male)",
+  "author": "Audio",
+  "url": "https://itch.io",
+  "source": "01. Effort Grunt (Male).wav",
+  "sha": "1916d9f53b474baa"
+ },
+ {
+  "cue": "hurt",
+  "file": "asset/audio/sfx/hurt/hurt_02.wav",
+  "length": 0.214,
+  "pack": "EFFORT SOUNDS (Male)",
+  "author": "Audio",
+  "url": "https://itch.io",
+  "source": "02. Effort Grunt (Male).wav",
+  "sha": "1e90eda37aeede70"
+ },
+ {
+  "cue": "hurt",
+  "file": "asset/audio/sfx/hurt/hurt_03.wav",
+  "length": 0.214,
+  "pack": "EFFORT SOUNDS (Male)",
+  "author": "Audio",
+  "url": "https://itch.io",
+  "source": "03. Effort Grunt (Male).wav",
+  "sha": "5ebd478273fcea10"
+ },
+ {
+  "cue": "death",
+  "file": "asset/audio/sfx/death/death_01.wav",
+  "length": 2.4,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "death_01.wav",
+  "sha": "ce38bd658842b211"
+ },
+ {
+  "cue": "ui_click",
+  "file": "asset/audio/sfx/ui_click/ui_click_01.wav",
+  "length": 0.082,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "click-bubble-1.wav",
+  "sha": "014a78225a79eeba"
+ },
+ {
+  "cue": "ui_click",
+  "file": "asset/audio/sfx/ui_click/ui_click_02.wav",
+  "length": 0.062,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "click-soft-1.wav",
+  "sha": "ec236b7146e1a0d9"
+ },
+ {
+  "cue": "ui_click",
+  "file": "asset/audio/sfx/ui_click/ui_click_03.wav",
+  "length": 0.062,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "click-soft-2.wav",
+  "sha": "8096ff7ff58606c1"
+ },
+ {
+  "cue": "ui_hover",
+  "file": "asset/audio/sfx/ui_hover/ui_hover_01.wav",
+  "length": 0.052,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "hover-1.wav",
+  "sha": "b7d3abaf41c69ab3"
+ },
+ {
+  "cue": "ui_hover",
+  "file": "asset/audio/sfx/ui_hover/ui_hover_02.wav",
+  "length": 0.052,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "hover-2.wav",
+  "sha": "37fcf8bf7b25ad75"
+ },
+ {
+  "cue": "ui_hover",
+  "file": "asset/audio/sfx/ui_hover/ui_hover_03.wav",
+  "length": 0.052,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "hover-3.wav",
+  "sha": "17397c5cbde79af7"
+ },
+ {
+  "cue": "ui_confirm",
+  "file": "asset/audio/sfx/ui_confirm/ui_confirm_01.wav",
+  "length": 0.322,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "confirm-1.wav",
+  "sha": "2653aaf3c332ade3"
+ },
+ {
+  "cue": "ui_confirm",
+  "file": "asset/audio/sfx/ui_confirm/ui_confirm_02.wav",
+  "length": 0.342,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "confirm-2.wav",
+  "sha": "f34717800fa80f9b"
+ },
+ {
+  "cue": "ui_back",
+  "file": "asset/audio/sfx/ui_back/ui_back_01.wav",
+  "length": 0.322,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "back-1.wav",
+  "sha": "561cacbe9614c916"
+ },
+ {
+  "cue": "ui_back",
+  "file": "asset/audio/sfx/ui_back/ui_back_02.wav",
+  "length": 0.342,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "back-2.wav",
+  "sha": "f0f404ec1eede172"
+ },
+ {
+  "cue": "ui_toggle",
+  "file": "asset/audio/sfx/ui_toggle/ui_toggle_01.wav",
+  "length": 0.252,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "toggle-on.wav",
+  "sha": "33ccbde74953d581"
+ },
+ {
+  "cue": "ui_toggle_off",
+  "file": "asset/audio/sfx/ui_toggle_off/ui_toggle_off_01.wav",
+  "length": 0.242,
+  "pack": "Cozy UI Sounds",
+  "author": "Aip37510",
+  "url": "https://aip37510.itch.io/cozy-ui-sounds",
+  "source": "toggle-off.wav",
+  "sha": "8772578b7f612ba1"
+ },
+ {
+  "cue": "pause_open",
+  "file": "asset/audio/sfx/pause_open/pause_open_01.wav",
+  "length": 1.0,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "pause_01.wav",
+  "sha": "e92898a4cd92f925"
+ },
+ {
+  "cue": "menu_open",
+  "file": "asset/audio/sfx/menu_open/menu_open_01.wav",
+  "length": 1.6,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "menu_open_01.wav",
+  "sha": "10f4fe9790199ede"
+ },
+ {
+  "cue": "portal",
+  "file": "asset/audio/sfx/portal/portal_01.wav",
+  "length": 3.192,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "portal_01.wav",
+  "sha": "fef72a9f943288c8"
+ },
+ {
+  "cue": "portal",
+  "file": "asset/audio/sfx/portal/portal_02.wav",
+  "length": 2.864,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "portal_02.wav",
+  "sha": "6da1742edf4d106b"
+ },
+ {
+  "cue": "level_complete",
+  "file": "asset/audio/sfx/level_complete/level_complete_01.wav",
+  "length": 3.062,
+  "pack": "400+ Sounds Pack",
+  "author": "Various",
+  "url": "https://itch.io",
+  "source": "8_bit_level_complete.wav",
+  "sha": "832d9cc884c9240b"
+ },
+ {
+  "cue": "transition_out",
+  "file": "asset/audio/sfx/transition_out/transition_out_01.wav",
+  "length": 2.0,
+  "pack": "FREE Pixel Combat SFX",
+  "author": "Helton Yan",
+  "url": "https://heltonyan.itch.io/pixelcombat",
+  "source": "MAGSpel_CAST-Teleport Downer_HY_PC-001.wav",
+  "sha": "618cd10b99e5d4d1"
+ },
+ {
+  "cue": "transition_in",
+  "file": "asset/audio/sfx/transition_in/transition_in_01.wav",
+  "length": 2.864,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "portal_03.wav",
+  "sha": "83e69e1d8384c62e"
+ },
+ {
+  "cue": "gun_shot",
+  "file": "asset/audio/sfx/gun_shot/gun_shot_01.wav",
+  "length": 0.462,
+  "pack": "Sound Effects - Survival I",
+  "author": "Darkworld Audio",
+  "url": "https://darkworldaudio.itch.io/sound-effects-survival-i",
+  "source": "DesignedGunshot_Pistol1_Reverb.wav",
+  "sha": "4a07918c0e7bfc6e"
+ },
+ {
+  "cue": "gun_empty",
+  "file": "asset/audio/sfx/gun_empty/gun_empty_01.wav",
+  "length": 0.102,
+  "pack": "Snake's SECOND Authentic Gun Sounds",
+  "author": "Snake",
+  "url": "https://snakesguns.itch.io/snakes-second-authentic-gun-sounds-pack",
+  "source": "9mm Pistol Dry Fire.wav",
+  "sha": "0c4ed2f52c0d09fc"
+ },
+ {
+  "cue": "gun_reload_start",
+  "file": "asset/audio/sfx/gun_reload_start/gun_reload_start_01.wav",
+  "length": 0.172,
+  "pack": "Snake's SECOND Authentic Gun Sounds",
+  "author": "Snake",
+  "url": "https://snakesguns.itch.io/snakes-second-authentic-gun-sounds-pack",
+  "source": "9mm Pistol Rack Part 1.wav",
+  "sha": "bf1a933a19d57b7f"
+ },
+ {
+  "cue": "gun_reload_end",
+  "file": "asset/audio/sfx/gun_reload_end/gun_reload_end_01.wav",
+  "length": 0.132,
+  "pack": "Snake's SECOND Authentic Gun Sounds",
+  "author": "Snake",
+  "url": "https://snakesguns.itch.io/snakes-second-authentic-gun-sounds-pack",
+  "source": "9mm Pistol Slide Release.wav",
+  "sha": "615e97c7b7f482dc"
+ },
+ {
+  "cue": "bullet_impact",
+  "file": "asset/audio/sfx/bullet_impact/bullet_impact_01.wav",
+  "length": 0.132,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "fists_punch_02.wav",
+  "sha": "a6b1a55095c0cbf4"
+ },
+ {
+  "cue": "bullet_impact",
+  "file": "asset/audio/sfx/bullet_impact/bullet_impact_02.wav",
+  "length": 0.35,
+  "pack": "Platformer SFX Pack - Little Hero",
+  "author": "Mauricio Paz (MPaz Games)",
+  "url": "https://mauriciopazp.itch.io/platformer-sfx-pack-little-hero",
+  "source": "fists_punch_01.wav",
+  "sha": "042a6c7849e51217"
+ }
+]

@@ -33,6 +33,8 @@ func update(_delta: float) -> StringName:
 func _on_attack_frame():
 	attack.start()
 	collision_shape.disabled = false
+	# The wind-up is silent on purpose; the growl lands with the hitbox.
+	Sfx.play_at(&"enemy_attack", enemy.global_position, {"volume_db": -3.0, "pitch_jitter": 0.12})
 
 func _on_attack_frame_exit():
 	attack.end()

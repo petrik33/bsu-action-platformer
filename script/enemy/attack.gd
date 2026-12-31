@@ -12,6 +12,10 @@ func _physics_process(delta: float) -> void:
 func is_ready() -> bool:
 	return _cooldown_left <= 0
 
+
+func _default_hit_sound() -> StringName:
+	return &"enemy_hit"
+
 func in_distance(to_target: Vector2) -> bool:
 	return to_target.length() <= distance
 

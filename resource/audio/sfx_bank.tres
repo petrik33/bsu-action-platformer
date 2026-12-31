@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="SfxBank" load_steps=61 format=3]
+
+[ext_resource type="Script" path="res://script/common/audio/sfx_bank.gd" id="1_bank"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/bullet_impact/bullet_impact_01.wav" id="1_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/bullet_impact/bullet_impact_02.wav" id="2_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/dash/dash_01.wav" id="3_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/dash/dash_02.wav" id="4_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/dash/dash_03.wav" id="5_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/death/death_01.wav" id="6_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/double_jump/double_jump_01.wav" id="7_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/double_jump/double_jump_02.wav" id="8_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/double_jump/double_jump_03.wav" id="9_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/enemy_alert/enemy_alert_01.wav" id="10_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/enemy_attack/enemy_attack_01.wav" id="11_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/enemy_attack/enemy_attack_02.wav" id="12_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/enemy_death/enemy_death_01.wav" id="13_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/enemy_hit/enemy_hit_01.wav" id="14_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_run/footstep_run_01.wav" id="15_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_run/footstep_run_02.wav" id="16_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_run/footstep_run_03.wav" id="17_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_run/footstep_run_04.wav" id="18_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_run/footstep_run_05.wav" id="19_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_run/footstep_run_06.wav" id="20_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_walk/footstep_walk_01.wav" id="21_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_walk/footstep_walk_02.wav" id="22_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_walk/footstep_walk_03.wav" id="23_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_walk/footstep_walk_04.wav" id="24_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_walk/footstep_walk_05.wav" id="25_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/footstep_walk/footstep_walk_06.wav" id="26_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/gun_empty/gun_empty_01.wav" id="27_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/gun_reload_end/gun_reload_end_01.wav" id="28_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/gun_reload_start/gun_reload_start_01.wav" id="29_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/gun_shot/gun_shot_01.wav" id="30_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/hurt/hurt_01.wav" id="31_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/hurt/hurt_02.wav" id="32_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/hurt/hurt_03.wav" id="33_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/jump/jump_01.wav" id="34_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/jump/jump_02.wav" id="35_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/jump/jump_03.wav" id="36_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/land/land_01.wav" id="37_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/land/land_02.wav" id="38_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/land/land_03.wav" id="39_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/level_complete/level_complete_01.wav" id="40_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/menu_open/menu_open_01.wav" id="41_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/pause_open/pause_open_01.wav" id="42_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/portal/portal_01.wav" id="43_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/portal/portal_02.wav" id="44_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/sword_hit/sword_hit_01.wav" id="45_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/sword_swing/sword_swing_01.wav" id="46_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/transition_in/transition_in_01.wav" id="47_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/transition_out/transition_out_01.wav" id="48_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_back/ui_back_01.wav" id="49_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_back/ui_back_02.wav" id="50_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_click/ui_click_01.wav" id="51_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_click/ui_click_02.wav" id="52_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_click/ui_click_03.wav" id="53_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_confirm/ui_confirm_01.wav" id="54_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_confirm/ui_confirm_02.wav" id="55_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_hover/ui_hover_01.wav" id="56_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_hover/ui_hover_02.wav" id="57_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_hover/ui_hover_03.wav" id="58_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_toggle/ui_toggle_01.wav" id="59_sfx"]
+[ext_resource type="AudioStream" path="res://asset/audio/sfx/ui_toggle_off/ui_toggle_off_01.wav" id="60_sfx"]
+
+[resource]
+script = ExtResource("1_bank")
+cues = {
+	&"bullet_impact": [ExtResource("1_sfx"), ExtResource("2_sfx")],
+	&"dash": [ExtResource("3_sfx"), ExtResource("4_sfx"), ExtResource("5_sfx")],
+	&"death": [ExtResource("6_sfx")],
+	&"double_jump": [ExtResource("7_sfx"), ExtResource("8_sfx"), ExtResource("9_sfx")],
+	&"enemy_alert": [ExtResource("10_sfx")],
+	&"enemy_attack": [ExtResource("11_sfx"), ExtResource("12_sfx")],
+	&"enemy_death": [ExtResource("13_sfx")],
+	&"enemy_hit": [ExtResource("14_sfx")],
+	&"footstep_run": [ExtResource("15_sfx"), ExtResource("16_sfx"), ExtResource("17_sfx"), ExtResource("18_sfx"), ExtResource("19_sfx"), ExtResource("20_sfx")],
+	&"footstep_walk": [ExtResource("21_sfx"), ExtResource("22_sfx"), ExtResource("23_sfx"), ExtResource("24_sfx"), ExtResource("25_sfx"), ExtResource("26_sfx")],
+	&"gun_empty": [ExtResource("27_sfx")],
+	&"gun_reload_end": [ExtResource("28_sfx")],
+	&"gun_reload_start": [ExtResource("29_sfx")],
+	&"gun_shot": [ExtResource("30_sfx")],
+	&"hurt": [ExtResource("31_sfx"), ExtResource("32_sfx"), ExtResource("33_sfx")],
+	&"jump": [ExtResource("34_sfx"), ExtResource("35_sfx"), ExtResource("36_sfx")],
+	&"land": [ExtResource("37_sfx"), ExtResource("38_sfx"), ExtResource("39_sfx")],
+	&"level_complete": [ExtResource("40_sfx")],
+	&"menu_open": [ExtResource("41_sfx")],
+	&"pause_open": [ExtResource("42_sfx")],
+	&"portal": [ExtResource("43_sfx"), ExtResource("44_sfx")],
+	&"sword_hit": [ExtResource("45_sfx")],
+	&"sword_swing": [ExtResource("46_sfx")],
+	&"transition_in": [ExtResource("47_sfx")],
+	&"transition_out": [ExtResource("48_sfx")],
+	&"ui_back": [ExtResource("49_sfx"), ExtResource("50_sfx")],
+	&"ui_click": [ExtResource("51_sfx"), ExtResource("52_sfx"), ExtResource("53_sfx")],
+	&"ui_confirm": [ExtResource("54_sfx"), ExtResource("55_sfx")],
+	&"ui_hover": [ExtResource("56_sfx"), ExtResource("57_sfx"), ExtResource("58_sfx")],
+	&"ui_toggle": [ExtResource("59_sfx")],
+	&"ui_toggle_off": [ExtResource("60_sfx")],
+}

@@ -20,7 +20,12 @@ config/icon="res://icon.svg"
 Projectiles="*res://script/common/projectiles.gd"
 DebugTools="*res://script/tool/debug_tools.gd"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+Sfx="*res://script/common/audio/sfx.gd"
 Transition="*res://scene/scene_transition.tscn"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
 
 [display]
 

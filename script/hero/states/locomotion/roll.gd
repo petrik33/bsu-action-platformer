@@ -19,6 +19,7 @@ func enter() -> void:
 	
 	hero.play_animation(roll_animation)
 	hero.start_dash_trail()
+	Sfx.play(&"dash", {"volume_db": -5.0, "pitch_jitter": 0.06})
 	_state_timer(roll_duration, _on_finished)
 
 func exit() -> void:

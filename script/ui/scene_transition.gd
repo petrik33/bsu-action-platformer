@@ -104,6 +104,9 @@ func _wait_for_first_draw() -> void:
 func _fade(value: float, duration := -1.0) -> void:
 	if fade == null:
 		return
+	# The wipe gets a voice of its own: going to black sucks the air out, coming
+	# back releases it. Without this a level change is a silent blink.
+	Sfx.play(&"transition_out" if value > 0.5 else &"transition_in", {"volume_db": -6.0})
 	if duration < 0.0:
 		duration = fade_out_duration if value > 0.5 else fade_in_duration
 	if is_zero_approx(duration):

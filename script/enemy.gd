@@ -73,6 +73,9 @@ func hurt(payload: AttackData):
 func on_death() -> void:
 	if hurt_box:
 		hurt_box.is_invulnerable = true
+	# Pitch varies per enemy so a room full of the same creature still reads as
+	# several creatures. The seed comes from the spawn position (see `_ready`).
+	Sfx.play_at(&"enemy_death", global_position, {"pitch_jitter": 0.12, "volume_db": -2.0})
 	if state_machine:
 		state_machine.request_transition(&"Death")
 

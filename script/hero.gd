@@ -19,6 +19,8 @@ var jumps_left := 2
 var movement_direction := 0.0
 var last_hurt: AttackData
 
+var _was_on_floor := true
+
 
 func _ready() -> void:
 	super._ready()
@@ -33,10 +35,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		resurrect()
 
 func _physics_process(delta: float) -> void:
+	# `velocity` is overwritten by the slide, so the impact speed has to be read
+	# before it — otherwise every landing sounds like a soft one.
+	var fall_speed := velocity.y
 	move_and_slide()
 	
 	if is_on_floor():
 		jumps_left = 2
+		if not _was_on_floor:
+			_on_landed(fall_speed)
+	_was_on_floor = is_on_floor()
 	
 	movement_direction = signf(Input.get_axis("left", "right"))
 		
@@ -65,11 +73,14 @@ func hurt(attack_data: AttackData):
 			return
 		if health.is_dead():
 			return
+		# The killing blow plays the death sound instead of a grunt.
+		Sfx.play(&"hurt", {"volume_db": -2.0, "pitch_jitter": 0.06})
 	state_machine.request_transition(&"Hurt")
 
 func on_death() -> void:
 	if hurt_box:
 		hurt_box.is_invulnerable = true
+	Sfx.play(&"death")
 	if state_machine:
 		state_machine.request_transition(&"Death")
 
@@ -99,8 +110,23 @@ func can_jump() -> bool:
 	return jumps_left > 0
 
 func jump():
+	# A second jump in mid-air is a different sound, not the same one louder.
+	var airborne_jump := jumps_left <= 1
 	jumps_left -= 1
 	velocity.y = -jump_speed
+	Sfx.play(&"double_jump" if airborne_jump else &"jump", {"volume_db": -3.0, "pitch_jitter": 0.05})
+
+func _on_landed(fall_speed: float) -> void:
+	# Small hops stay quiet: scale by impact speed instead of playing the same
+	# thud for a 20 px drop and a 200 px one.
+	var weight := clampf(inverse_lerp(120.0, 520.0, fall_speed), 0.0, 1.0)
+	if weight <= 0.0:
+		return
+	Sfx.play(&"land", {
+		"volume_db": lerpf(-14.0, -2.0, weight),
+		"pitch": lerpf(1.1, 0.92, weight),
+		"pitch_jitter": 0.06,
+	})
 
 func can_aim() -> bool:
 	return gun != null and not gun.is_holstered

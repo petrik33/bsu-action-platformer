@@ -76,6 +76,7 @@ func _resolve_collisions(hits: Array[Dictionary]) -> bool:
 		var normal: Vector2 = hit["normal"]
 
 		_hit_targets.append(hurt_box)
+		Sfx.play_at(&"bullet_impact", point, {"volume_db": -4.0, "pitch_jitter": 0.1})
 		hit_target.emit(hurt_box, point, normal)
 
 		if not piercing:
@@ -85,7 +86,9 @@ func _resolve_collisions(hits: Array[Dictionary]) -> bool:
 	return false
 
 func _on_wall_collision(_body: Node2D):
-	hit_wall.emit(wall_collision_area.global_position)
+	var point := wall_collision_area.global_position
+	Sfx.play_at(&"bullet_impact", point, {"volume_db": -8.0, "pitch": 1.15, "pitch_jitter": 0.1})
+	hit_wall.emit(point)
 	queue_free()
 
 func _apply_damage(hurt_box: HurtBox) -> bool:

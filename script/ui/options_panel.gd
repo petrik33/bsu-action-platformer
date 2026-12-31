@@ -16,6 +16,7 @@ func _ready() -> void:
 func open() -> void:
 	_sync_switches()
 	show()
+	Sfx.play(&"ui_confirm", {"volume_db": -3.0})
 	fullscreen_toggle.grab_focus()
 
 
@@ -23,6 +24,7 @@ func close() -> void:
 	if not visible:
 		return
 	hide()
+	Sfx.play(&"ui_back", {"volume_db": -3.0})
 	closed.emit()
 
 

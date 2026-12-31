@@ -15,4 +15,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if _used or not body.is_in_group(&"player"):
 		return
 	_used = true
+	Sfx.play_at(&"portal", global_position, {"volume_db": -3.0})
 	triggered.emit()

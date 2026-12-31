@@ -55,6 +55,7 @@ func open() -> void:
 		return
 	_open = true
 	get_tree().paused = true
+	Sfx.play(&"pause_open", {"volume_db": -4.0})
 	root.show()
 	resume_button.grab_focus()
 
@@ -68,6 +69,7 @@ func close() -> void:
 	options_panel.hide()
 	root.hide()
 	get_tree().paused = false
+	Sfx.play(&"ui_back")
 
 
 func _on_resume_pressed() -> void:
@@ -95,7 +97,11 @@ func _on_main_menu_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
+	# `close()` unpauses and plays its own blip, so the quit confirm is played
+	# after it, not on top of it.
 	close()
+	Sfx.play(&"ui_confirm", {"volume_db": -2.0})
+	await get_tree().create_timer(0.18).timeout
 	await Transition.fade_to(1.0, 0.3)
 	get_tree().quit()
 

@@ -42,6 +42,13 @@ func _start_attack():
 	
 	var attack := attacks[combo_index]
 	attack.start()
+	# Each swing of the combo sits a little higher in pitch, so a three-hit
+	# string reads as one rising gesture instead of three identical whooshes.
+	Sfx.play(&"sword_swing", {
+		"volume_db": -4.0,
+		"pitch": 1.0 + 0.06 * combo_index,
+		"pitch_jitter": 0.05,
+	})
 	hero.play_animation(anim_name, time)
 	_state_timer(time, _on_finished)
 	_schedule_cancel(anim_name, time)

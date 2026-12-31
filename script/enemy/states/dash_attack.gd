@@ -15,6 +15,8 @@ func enter() -> void:
 	kinematic.dash(dash_target.normalized() * dash_speed)
 	enemy.face_vector(perception.to_target())
 	enemy.play_animation(attack_animation)
+	Sfx.play_at(&"dash", enemy.global_position, {"pitch": 0.8, "volume_db": -3.0, "pitch_jitter": 0.05})
+	Sfx.play_at(&"enemy_attack", enemy.global_position, {"volume_db": -3.0, "pitch_jitter": 0.12})
 	attack.start()
 	_schedule_transition(time, &"Chase")
 

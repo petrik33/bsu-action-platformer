@@ -8,6 +8,9 @@ extends HeroStateBase
 
 func enter():
 	if not gun.can_shoot():
+		# Pulling the trigger on an empty clip: the click is the only feedback
+		# the player gets before the reload state takes over.
+		Sfx.play(&"gun_empty", {"volume_db": -4.0, "pitch_jitter": 0.05})
 		_transition(&"StartReload")
 		return
 	hero.play_animation(anim_name, time, true)

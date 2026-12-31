@@ -51,6 +51,9 @@ func can_shoot() -> bool:
 
 func fire() -> bool:
 	if not can_shoot():
+		# Dry click, quieter than a shot: the player must hear *why* nothing
+		# happened, but it must not compete with combat.
+		Sfx.play(&"gun_empty", {"volume_db": -6.0, "pitch_jitter": 0.05})
 		return false
 	bullets_in_clip -= 1
 	if bullet_scene != null:
@@ -59,6 +62,7 @@ func fire() -> bool:
 		var bullet := Projectiles.spawn(bullet_scene, from, direction, shooter, bullet_speed)
 		if bullet != null and bullet_next_origin != null:
 			bullet.move_to(bullet_next_origin.global_position)
+	Sfx.play(&"gun_shot", {"volume_db": -2.0, "pitch_jitter": 0.04})
 	shot_fired.emit(shot_trauma)
 	return true
 
@@ -69,6 +73,7 @@ func reload() -> void:
 	if is_reloading:
 		return
 	is_reloading = true
+	Sfx.play(&"gun_reload_start", {"volume_db": -4.0, "pitch_jitter": 0.04})
 	reload_started.emit()
 
 func cancel_reload() -> void:
@@ -90,4 +95,6 @@ func finish_reload() -> void:
 	while bullets_in_clip < clip_size:
 		add_bullet()
 	is_reloading = false
+	# Slide closing over a fresh magazine — the "you can shoot again" cue.
+	Sfx.play(&"gun_reload_end", {"volume_db": -4.0, "pitch_jitter": 0.04})
 	reload_finished.emit()
