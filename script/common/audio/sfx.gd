@@ -213,7 +213,7 @@ func _build_pool() -> void:
 
 func _load_bank() -> void:
 	if ResourceLoader.exists(BANK_PATH):
-		var bank := load(BANK_PATH) as SfxBank
+		var bank = load(BANK_PATH) as SfxBank
 		if bank != null:
 			_cues = bank.cues
 	if _cues.is_empty():
