@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://5ekknacs16ny" path="res://script/physics/resistance.gd" id="24_hka7v"]
 [ext_resource type="Script" uid="uid://cfqkwikgws0dr" path="res://script/physics/steering.gd" id="24_koy3s"]
 [ext_resource type="PackedScene" uid="uid://belhn1p30xo4s" path="res://scene/components/health.tscn" id="27_wgla1"]
+[ext_resource type="PackedScene" uid="uid://b11m2rqn0qu1e" path="res://scene/vfx/blood_vfx.tscn" id="29_nxtip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vxxwj"]
 size = Vector2(12, 31)
@@ -313,7 +314,7 @@ resource_local_to_scene = true
 script = ExtResource("22_mn5wp")
 metadata/_custom_type_script = "uid://dshykxflhegna"
 
-[node name="Mage" type="CharacterBody2D" unique_id=927593917 node_paths=PackedStringArray("state_machine", "perception", "navigation", "hurt_box", "alert_vfx", "steering", "gravity", "resistance", "patroling", "kinematic", "attack", "visuals", "sprite", "health")]
+[node name="Mage" type="CharacterBody2D" unique_id=927593917 node_paths=PackedStringArray("state_machine", "perception", "navigation", "hurt_box", "alert_vfx", "blood_vfx", "steering", "gravity", "resistance", "patroling", "kinematic", "attack", "visuals", "sprite", "health")]
 collision_layer = 4
 script = ExtResource("1_oqubo")
 state_machine = NodePath("StateMachine")
@@ -321,6 +322,7 @@ perception = NodePath("Visual/Perception")
 navigation = NodePath("Visual/NavigationGrounded")
 hurt_box = NodePath("Visual/HurtBox")
 alert_vfx = NodePath("AlertVfx")
+blood_vfx = NodePath("BloodVfx")
 steering = NodePath("Physics/Steering")
 gravity = NodePath("Physics/Gravity")
 resistance = NodePath("Physics/Resistance")
@@ -438,3 +440,6 @@ metadata/_custom_type_script = "uid://5ekknacs16ny"
 script = ExtResource("24_koy3s")
 kinematic = NodePath("../KinematicGrounded")
 metadata/_custom_type_script = "uid://cfqkwikgws0dr"
+
+[node name="BloodVfx" parent="." unique_id=1601555191 instance=ExtResource("29_nxtip")]
+position = Vector2(0, -15.5)

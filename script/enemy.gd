@@ -6,6 +6,7 @@ class_name Enemy extends Actor
 @export var navigation: NavigationBase
 @export var hurt_box: HurtBox
 @export var alert_vfx: VfxBase
+@export var blood_vfx: BloodVfx
 @export var steering: Steering
 @export var gravity: Gravity
 @export var resistance: Resistance
@@ -65,6 +66,8 @@ func hurt(payload: AttackData):
 	if health:
 		if not health.take_damage(payload.damage):
 			return
+		if blood_vfx:
+			blood_vfx.spray(payload.knockback)
 		if health.is_dead():
 			return
 	state_machine.request_transition(&"Hurt")

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b11m2rqn0qu1e"]
 
+[ext_resource type="Script" uid="uid://cbxteo17m1ri3" path="res://script/vfx/blood_vfx.gd" id="1_4xn7j"]
+
 [sub_resource type="Curve" id="Curve_4xn7j"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -22,3 +24,4 @@ initial_velocity_max = 110.0
 scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_4xn7j")
 color_ramp = SubResource("Gradient_jhixm")
+script = ExtResource("1_4xn7j")

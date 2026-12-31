@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://5ekknacs16ny" path="res://script/physics/resistance.gd" id="24_ab6mi"]
 [ext_resource type="Script" uid="uid://cfqkwikgws0dr" path="res://script/physics/steering.gd" id="24_pm240"]
 [ext_resource type="PackedScene" uid="uid://belhn1p30xo4s" path="res://scene/components/health.tscn" id="27_kad8c"]
+[ext_resource type="PackedScene" uid="uid://b11m2rqn0qu1e" path="res://scene/vfx/blood_vfx.tscn" id="28_blood"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tuwl0"]
 size = Vector2(8, 37)
@@ -285,7 +286,7 @@ script = ExtResource("21_qjv1p")
 knockback_force = 500.0
 metadata/_custom_type_script = "uid://li44jwhydfh1"
 
-[node name="MadGhost" type="CharacterBody2D" unique_id=265532546 node_paths=PackedStringArray("state_machine", "perception", "navigation", "hurt_box", "alert_vfx", "steering", "resistance", "patroling", "kinematic", "attack", "visuals", "sprite", "health")]
+[node name="MadGhost" type="CharacterBody2D" unique_id=265532546 node_paths=PackedStringArray("state_machine", "perception", "navigation", "hurt_box", "alert_vfx", "blood_vfx", "steering", "resistance", "patroling", "kinematic", "attack", "visuals", "sprite", "health")]
 collision_layer = 4
 script = ExtResource("1_j4lwb")
 state_machine = NodePath("StateMachine")
@@ -293,6 +294,7 @@ perception = NodePath("Perception")
 navigation = NodePath("Visual/NavigationFlying")
 hurt_box = NodePath("HurtBox")
 alert_vfx = NodePath("AlertVfx")
+blood_vfx = NodePath("BloodVfx")
 steering = NodePath("Physics/Steering")
 resistance = NodePath("Physics/Resistance")
 patroling = NodePath("Physics/Patroling")
@@ -424,3 +426,6 @@ metadata/_custom_type_script = "uid://c185jxoudbv2e"
 
 [node name="Health" parent="Components" unique_id=1746119955 instance=ExtResource("27_kad8c")]
 max_hp = 90.0
+
+[node name="BloodVfx" parent="." unique_id=1601555191 instance=ExtResource("28_blood")]
+position = Vector2(0, -23)
